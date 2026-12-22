@@ -259,6 +259,9 @@ export default function K53LearnerExam({ onBack, onPass, onGoToGame, variant = '
           <div style={{ textAlign: 'center' }}>
             <div style={{ fontSize: 56, marginBottom: 8 }}>{allPassed ? '🏆' : '📘'}</div>
             <div style={{ fontWeight: 800, fontSize: 28, color: allPassed ? T.green : T.red }}>{allPassed ? 'PASS' : 'NOT YET'}</div>
+            <div style={{ fontWeight: 800, fontSize: 22, color: T.text, marginTop: 6 }}>
+              Your marks: {scores.reduce((a, s) => a + s.correct, 0)} / {SECTIONS.reduce((a, sec) => a + sec.count, 0)}
+            </div>
             <div style={{ color: T.dim, marginTop: 4, marginBottom: 24 }}>
               {allPassed ? 'You passed every section — you are ready for the DLTC.' : 'You must pass all three sections. Review your mistakes below.'}
             </div>

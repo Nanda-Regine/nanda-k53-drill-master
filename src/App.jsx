@@ -244,7 +244,7 @@ function Sheet({ show, onClose, children }) {
 }
 
 export default function App() {
-  const { t } = useLang();
+  const { t, lang, setLang, LANGUAGES } = useLang();
   const CODES = CODES_BASE.map(c => ({ ...c, sub: t(c.subKey) }));
   const GAMES = GAMES_BASE.map(g => ({ ...g, label: t(`game_${g.id}`), desc: t(`game_${g.id}_desc`) }));
   const NAV   = NAV_BASE.map(n => ({ ...n, label: t(n.labelKey) }));
@@ -546,6 +546,18 @@ export default function App() {
       </header>
 
       <main style={{ padding: '16px 16px 0' }}>
+
+        {/* ── Language: visible on home so non-English speakers find it (feedback Nov 4) */}
+        <div role="group" aria-label="Language" style={{ display: 'flex', gap: 8, marginBottom: 12, justifyContent: 'flex-end' }}>
+          {LANGUAGES.map(l => (
+            <button key={l.code} onClick={() => setLang(l.code)} aria-pressed={lang === l.code}
+              style={{ minHeight: 44, padding: '0 14px', borderRadius: 22, fontSize: 13, fontWeight: 700, cursor: 'pointer',
+                border: `1px solid ${lang === l.code ? T.gold : 'rgba(255,255,255,0.15)'}`,
+                background: lang === l.code ? 'rgba(255,184,28,0.14)' : 'transparent', color: lang === l.code ? T.gold : T.dim }}>
+              {l.nativeName}
+            </button>
+          ))}
+        </div>
 
         {/* ── Hero: one primary action ─────────────────────────────────────────── */}
         <motion.div whileTap={{ scale: 0.98 }}

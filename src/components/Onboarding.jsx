@@ -3,7 +3,7 @@ import { T } from "../theme.js";
 import { useLang } from "../LangContext.jsx";
 
 export default function Onboarding({ onComplete }) {
-  const { t } = useLang();
+  const { t, lang, setLang, LANGUAGES } = useLang();
   const [slide, setSlide] = useState(0);
 
   const SLIDES = [
@@ -64,6 +64,18 @@ export default function Onboarding({ onComplete }) {
         boxShadow: `0 0 80px rgba(255,182,18,0.18)`,
         position: "relative",
       }}>
+        {/* Language first, so a learner who reads isiXhosa or Afrikaans can switch before anything else */}
+        <div role="group" aria-label="Language" style={{ display: "flex", justifyContent: "center", gap: 6, marginBottom: 20, flexWrap: "wrap" }}>
+          {LANGUAGES.map(l => (
+            <button key={l.code} onClick={() => setLang(l.code)} aria-pressed={lang === l.code}
+              style={{ minHeight: 44, padding: "0 12px", borderRadius: 22, fontSize: 13, fontWeight: 700, cursor: "pointer",
+                border: `1px solid ${lang === l.code ? T.gold : T.border}`,
+                background: lang === l.code ? "rgba(255,182,18,0.14)" : "transparent", color: lang === l.code ? T.gold : T.dim }}>
+              {l.nativeName}
+            </button>
+          ))}
+        </div>
+
         {/* Slide dots */}
         <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 28 }}>
           {SLIDES.map((_, i) => (
