@@ -29,7 +29,7 @@ a) Information you provide:
 
 b) Information collected automatically:
    · Study progress, quiz scores, streaks, badges — stored locally on your device in browser localStorage. This data never leaves your device unless you choose to sync.
-   · Aggregate usage analytics via Vercel Analytics, PostHog, Google Analytics 4 and Google Tag Manager (page views, device type, feature usage) — used only in aggregate to improve the App.
+   · Aggregate usage analytics via Cloudflare Web Analytics, PostHog, Google Analytics 4 and Google Tag Manager (page views, device type, feature usage) — used only in aggregate to improve the App.
 
 c) Information we do NOT collect:
    · We do not collect ID numbers, addresses, or sensitive personal information as defined by POPIA.
@@ -59,7 +59,7 @@ We process personal information on the following grounds (POPIA section 11):
 We share personal information only with:
    · Supabase Inc. (database and authentication) — stores your email and subscription record
    · Paystack (Pty) Ltd and PayFast (Pty) Ltd (payment processing) — handle all payment data
-   · Vercel Inc. (hosting and aggregate analytics) — serves the application
+   · Cloudflare, Inc. (hosting and aggregate analytics) — serves the application
    · PostHog and Google (Analytics 4 & Tag Manager) — aggregate, non-advertising usage analytics
 
 All third parties are contractually required to protect your data. We do not sell personal information.
@@ -96,7 +96,7 @@ Tel: 010 023 5200
 ───────────────────────────────────
 9. COOKIES & LOCAL STORAGE
 ───────────────────────────────────
-We use browser localStorage to keep your study data on your device. Our analytics providers (Vercel Analytics, PostHog, Google Analytics 4 and Google Tag Manager) may set cookies or similar technologies to measure aggregate usage. We do not use third-party advertising networks and we do not sell tracking data.
+We use browser localStorage to keep your study data on your device. Our analytics providers (Cloudflare Web Analytics, PostHog, Google Analytics 4 and Google Tag Manager) may set cookies or similar technologies to measure aggregate usage. We do not use third-party advertising networks and we do not sell tracking data.
 
 ───────────────────────────────────
 10. SECURITY
@@ -231,7 +231,7 @@ The following categories of records are held:
 
 3. ANALYTICS RECORDS
    · Aggregate (non-personal) usage and page-view data
-   · Stored in / processed by: Vercel Analytics, PostHog, Google Analytics 4 and Google Tag Manager
+   · Stored in / processed by: Cloudflare Web Analytics, PostHog, Google Analytics 4 and Google Tag Manager
 
 4. BUSINESS RECORDS
    · Company registration documents

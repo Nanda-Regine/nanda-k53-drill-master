@@ -24,11 +24,11 @@ If you sign in with a magic link, we store your email address in our Supabase da
 Payment processing is handled by Paystack (monthly subscriptions) and PayFast (once-off Bundle and Lifetime payments). We never see or store your card details.
 
 2. ANALYTICS
-We use Vercel Analytics to track aggregate page views. No personally identifiable information is collected.
+We use Cloudflare Web Analytics and Google Analytics 4 (via Google Tag Manager) to measure aggregate usage. We do not use advertising trackers.
 
 3. YOUR RIGHTS
 Delete all local data via Settings → Reset all progress.
-To delete your account, email hello@creativelynanda.co.za.
+To delete your account, email hello@creativelynanda.co.za with the subject "Delete my K53 DrillMaster account". Full steps: k53drillmaster.co.za/delete-account.html
 
 4. CONTACT
 Nandawula Kabali-Kagwa · hello@creativelynanda.co.za`,
