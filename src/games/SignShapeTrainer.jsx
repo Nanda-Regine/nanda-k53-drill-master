@@ -133,7 +133,7 @@ const QUESTIONS_BY_PHASE = {
     sign,
     question: `A sign with ${sign.signColor?.replace('-', ' and ')} colouring means...`,
     correct: sign.options?.[0] || sign.name,
-    options: sign.options || [sign.name],
+    options: shuffle(sign.options || [sign.name]),
     explanation: sign.mnemonic || sign.hint,
     img: sign.img,
   })),

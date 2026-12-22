@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import AuthModal from '../components/AuthModal.jsx';
 import { motion, AnimatePresence } from 'framer-motion';
 import { T } from '../theme.js';
 import { sfx } from '../utils/sounds.js';
@@ -97,6 +98,7 @@ function JoinSchoolScreen({ onJoined, supabase, userId }) {
       <div style={{ fontSize: 52, marginBottom: 12 }}>🏫</div>
       <h2 style={{ color: T.gold, margin: '0 0 8px', fontSize: T.fontSizeXl }}>Join a Driving School</h2>
       <p style={{ color: T.dim, marginBottom: 28 }}>Enter the 6-character code your instructor gave you.</p>
+      <p style={{ color: T.dim, fontSize: 13, lineHeight: 1.5, margin: '-12px 0 24px' }}>By joining, you agree that your driving school can see your practice progress and scores. If you are under 18, ask a parent or guardian first.</p>
 
       {success ? (
         <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} style={{ color: T.green, fontWeight: 700, fontSize: T.fontSizeLg }}>
@@ -205,6 +207,7 @@ export default function SchoolDashboard({ onBack }) {
   const [codeVisible, setCodeVisible] = useState(false);
   const [supabase, setSupabase] = useState(null);
   const [userId, setUserId]     = useState(null);
+  const [showAuth, setShowAuth] = useState(false);
   const isMounted = useRef(true);
 
   useEffect(() => {
@@ -222,6 +225,16 @@ export default function SchoolDashboard({ onBack }) {
     });
     return () => { isMounted.current = false; };
   }, []);
+
+  const afterAuth = useCallback(() => {
+    setShowAuth(false);
+    if (!supabase) return;
+    supabase.auth.getUser().then(({ data }) => {
+      if (!isMounted.current || !data?.user) return;
+      setUserId(data.user.id);
+      checkEnrollment(supabase, data.user.id);
+    });
+  }, [supabase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const checkEnrollment = useCallback(async (sb, uid) => {
     // Check if admin of any school
@@ -283,6 +296,7 @@ export default function SchoolDashboard({ onBack }) {
 
   return (
     <div style={{ minHeight: '100dvh', background: T.bg, color: T.text, fontFamily: T.font, paddingBottom: 40 }}>
+      {showAuth && <AuthModal onClose={afterAuth} heading="Sign in to your school hub" />}
       {/* Header */}
       <div style={{ background: T.surface, borderBottom: `1px solid ${T.border}`, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, position: 'sticky', top: 0, zIndex: 10 }}>
         <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
@@ -308,13 +322,22 @@ export default function SchoolDashboard({ onBack }) {
             <div style={{ fontSize: 52, marginBottom: 12 }}>🏫</div>
             <h2 style={{ color: T.text, margin: '0 0 8px', fontSize: T.fontSizeXl }}>Driving School Hub</h2>
             <p style={{ color: T.dim, marginBottom: 32 }}>Connect with your driving school to track progress together.</p>
+            {!userId && (
+              <div style={{ background: T.surfaceAlt, border: `1px solid ${T.border}`, borderRadius: 14, padding: '14px 16px', marginBottom: 16, color: T.text, fontSize: 14, lineHeight: 1.5 }}>
+                Sign in first, so your school can be linked to your account.
+                <button onClick={() => setShowAuth(true)}
+                  style={{ display: 'block', width: '100%', minHeight: 48, marginTop: 12, background: T.gold, color: '#060D07', border: 'none', borderRadius: 99, fontWeight: 800, fontSize: 15, cursor: 'pointer' }}>Sign in to continue</button>
+              </div>
+            )}
             <button
+              disabled={!userId}
               onClick={() => setScreen('join')}
-              style={{ display: 'block', width: '100%', background: T.green, color: '#fff', border: 'none', borderRadius: 99, padding: '14px', cursor: 'pointer', fontWeight: 800, fontSize: T.fontSizeLg, marginBottom: 12 }}
+              style={{ opacity: userId ? 1 : 0.45, display: 'block', width: '100%', background: T.green, color: '#fff', border: 'none', borderRadius: 99, padding: '14px', cursor: 'pointer', fontWeight: 800, fontSize: T.fontSizeLg, marginBottom: 12 }}
             >Join a School</button>
             <button
+              disabled={!userId}
               onClick={() => setScreen('create')}
-              style={{ display: 'block', width: '100%', background: T.surfaceAlt, color: T.text, border: `1px solid ${T.border}`, borderRadius: 99, padding: '14px', cursor: 'pointer', fontWeight: 700, fontSize: T.fontSizeLg }}
+              style={{ opacity: userId ? 1 : 0.45, display: 'block', width: '100%', background: T.surfaceAlt, color: T.text, border: `1px solid ${T.border}`, borderRadius: 99, padding: '14px', cursor: 'pointer', fontWeight: 700, fontSize: T.fontSizeLg }}
             >I'm an Instructor — Create School</button>
           </motion.div>
         )}

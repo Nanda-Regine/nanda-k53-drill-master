@@ -10,7 +10,7 @@ const hapticPass    = () => { try { navigator.vibrate?.([60, 30, 60, 30, 60]); }
 
 // ── Scenario clusters ─────────────────────────────────────────────────────────
 // Each cluster sets a scene; every question is grounded in that exact scenario
-const CLUSTERS = [
+const CLUSTERS_SRC = [
   {
     id: 'freeway_night',
     icon: '🌙',
@@ -100,6 +100,10 @@ const CLUSTERS = [
     ],
   },
 ];
+
+// Shuffle answer positions once per load so the right answer is not always in the same slot.
+function shuffleQ(q) { const o = q.opts.map((t, i) => ({ t, i })); for (let k = o.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [o[k], o[j]] = [o[j], o[k]]; } return { ...q, opts: o.map(x => x.t), ans: o.findIndex(x => x.i === q.ans) }; }
+const CLUSTERS = CLUSTERS_SRC.map(c => ({ ...c, questions: (c.questions || []).map(q => (Array.isArray(q.opts) ? shuffleQ(q) : q)) }));
 
 // ── Main component ─────────────────────────────────────────────────────────────
 export default function ContextCluster({ onBack }) {

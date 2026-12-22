@@ -9,7 +9,7 @@ import { signInWithGoogle, sendMagicLink } from "../utils/nativeAuth.js";
 //   claimToken  – if present, the user just paid and we activate their subscription
 //                 by POSTing to /api/claim instead of a plain magic link
 
-export default function AuthModal({ onClose, claimToken }) {
+export default function AuthModal({ onClose, claimToken, heading }) {
   const [email, setEmail] = useState("");
   const [uiState, setUiState] = useState("idle"); // "idle" | "loading" | "sent" | "error"
   const [errorMsg, setErrorMsg] = useState("");
@@ -100,7 +100,7 @@ export default function AuthModal({ onClose, claimToken }) {
           color: T.gold, fontSize: 11, letterSpacing: 4,
           fontFamily: T.mono, textTransform: "uppercase", marginBottom: 10,
         }}>
-          {isClaiming ? "Claim Your Subscription" : "Subscriber Sign In"}
+          {isClaiming ? "Claim Your Subscription" : (heading || "Subscriber Sign In")}
         </div>
 
         {uiState !== "sent" ? (
@@ -237,7 +237,7 @@ export default function AuthModal({ onClose, claimToken }) {
         <p style={{ color: T.dim, fontSize: 11, marginTop: 16, fontFamily: T.mono }}>
           {isClaiming
             ? "Your payment is confirmed · This just saves your access across devices"
-            : <><a href="https://wa.me/27842916742" target="_blank" rel="noreferrer" style={{ color: T.dim }}>WhatsApp support</a> · Subscribers only</>
+            : <><a href="https://wa.me/27842916742" target="_blank" rel="noreferrer" style={{ color: T.dim }}>WhatsApp support</a>{heading ? null : " · Subscribers only"}</>
           }
         </p>
       </div>

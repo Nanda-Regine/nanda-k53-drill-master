@@ -248,7 +248,15 @@ export default function App() {
   const CODES = CODES_BASE.map(c => ({ ...c, sub: t(c.subKey) }));
   const GAMES = GAMES_BASE.map(g => ({ ...g, label: t(`game_${g.id}`), desc: t(`game_${g.id}_desc`) }));
   const NAV   = NAV_BASE.map(n => ({ ...n, label: t(n.labelKey) }));
-  const _deepGame = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('game') : null;
+  const _deepRaw = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('game') : null;
+  // A shared link may open any game, but paid games only for users who have access.
+  const _deepGame = (() => {
+    const g = _deepRaw && GAMES_BASE.find(x => x.id === _deepRaw);
+    if (!g) return null;
+    if (g.tier === 'pdp' && !hasPDPAccess()) return null;
+    if (g.tier === 'premium' && getTier() === TIERS.FREE) return null;
+    return g.id;
+  })();
   const [T, setT]             = useState(buildLiveTheme);
   const [showLanding, setShowLanding]       = useState(() => !_deepGame && !localStorage.getItem(LANDING_KEY) && !localStorage.getItem(ONBOARDING_KEY));
   const [showOnboarding, setShowOnboarding] = useState(() => !_deepGame && !localStorage.getItem(ONBOARDING_KEY));
@@ -260,6 +268,7 @@ export default function App() {
   const [remaining, setRemaining]           = useState(() => getRemainingToday());
   const [selectedCode, setSelectedCode]     = useState(() => localStorage.getItem(CODE_PREF_KEY) || 'code8');
   const [pendingBadge, setPendingBadge]     = useState(null);
+  const [nativeLocked, setNativeLocked]     = useState(null);
   const [pendingLevelUp, setPendingLevelUp] = useState(null);
   const [confettiActive, setConfettiActive] = useState(false);
   const [showPaywall, setShowPaywall]       = useState(false);
@@ -411,8 +420,8 @@ export default function App() {
   const handleGameSelect = useCallback((game) => {
     // Native (store) build has no in-app purchase: premium/PDP stay locked for
     // non-subscribers, but we never surface a paywall.
-    if (game.tier === 'pdp' && !hasPDPAccess()) { if (!isNative()) setShowPaywall(true); return; }
-    if (game.tier === 'premium' && tier === TIERS.FREE) { if (!isNative()) setShowPaywall(true); return; }
+    if (game.tier === 'pdp' && !hasPDPAccess()) { if (isNative()) setNativeLocked(game.label || 'This drill'); else setShowPaywall(true); return; }
+    if (game.tier === 'premium' && tier === TIERS.FREE) { if (isNative()) setNativeLocked(game.label || 'This drill'); else setShowPaywall(true); return; }
     recordStudyDay();
     localStorage.setItem(LAST_GAME_KEY, game.id);
     setActiveGame(game.id);
@@ -723,6 +732,15 @@ export default function App() {
       </Sheet>
 
       {/* ── Paywall sheet (web only — native store build has no in-app purchase) ── */}
+      {/* Store build: no in-app purchase, so explain the lock instead of a dead tap (no outside payment link, per Play policy) */}
+      <Sheet show={!!nativeLocked} onClose={() => setNativeLocked(null)}>
+        <div style={{ textAlign: 'center', padding: '8px 4px 4px' }}>
+          <div style={{ fontSize: 40, marginBottom: 8 }}>🔒</div>
+          <div style={{ fontWeight: 800, fontSize: 18, color: T.text, marginBottom: 8 }}>{nativeLocked} is a Premium drill</div>
+          <div style={{ color: T.dim, fontSize: 14, lineHeight: 1.5, marginBottom: 18 }}>Premium drills open for Premium members. Your free practice questions are on the home screen every day.</div>
+          <button onClick={() => setNativeLocked(null)} style={{ minHeight: 48, width: '100%', borderRadius: 12, border: 'none', background: T.gold, color: '#060D07', fontWeight: 800, fontSize: 15, cursor: 'pointer' }}>Back to free practice</button>
+        </div>
+      </Sheet>
       <Sheet show={showPaywall && !isNative()} onClose={() => setShowPaywall(false)}>
         <div style={{ background: T.surface, borderRadius: '20px 20px 0 0', padding: '24px 20px' }}>
           <div style={{ fontWeight: 800, fontSize: T.fontSizeXl, marginBottom: 4 }}>{t('unlockAccess')}</div>
