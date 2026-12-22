@@ -1,6 +1,8 @@
 // AUTO-GENERATED from /public/signs — only images >=250px wide (crisp).
 // Gates generated sign questions so quizzes never show a low-resolution sign.
 export const SIGN_IMAGES = new Set([
+  "sadc-R202-600.svg",
+  "sadc-TR220.svg",
   'sadc-W313.svg',
   'sadc-W311.svg',
   'sadc-W114.svg',
@@ -211,9 +213,6 @@ export const SIGN_IMAGES = new Set([
   "official-r1-3-three-way-stop.png",
   "official-r1-4-four-way-stop.png",
   "official-r2-1-yield-to-pedestrians.png",
-  "official-r201-600-end-of-speed-limit.png",
-  "official-r214-600-end-of-no-overtaking.png",
-  "official-r215-600-end-of-no-overtaking-goods.png",
   "official-w111-sharp-junction.png",
   "official-w113-sharp-junction.png",
   "official-w114-sharp-junction-merging-right.png",

@@ -70,7 +70,7 @@ const QUESTIONS = [
     options:["Give way at the crossroad ahead","You are on the priority road — you have right of way at the crossroad ahead","All four directions have equal priority","Traffic lights are ahead"],
     answer:1, explanation:"The priority crossroad sign shows which road has right of way (the thicker line). You are on the major road and have priority over crossing traffic." },
 
-  { id:"c08", category:"control", img:"de-striction.jpg",
+  { id:"c08", category:"control", img:"sadc-R202-600.svg",
     question:"A restriction sign crossed out with this red cross (R600 series) means?",
     options:["Start of speed restriction","No passing zone begins","End of that restriction — you no longer have to comply with it","Road ends ahead"],
     answer:2, explanation:"SGN R600: a de-restriction sign shows the restriction symbol with a red cross — from here you no longer have to comply with that restriction (e.g. after R201-600 the general speed limit applies again)." },
