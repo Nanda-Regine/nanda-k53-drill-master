@@ -411,10 +411,10 @@ const TESTS = [
         explain: "The driver of a motor vehicle shall ensure that all persons travelling in such motor vehicle wear a seatbelt.",
       },
       {
-        q: "At what age does the seatbelt requirement begin (i.e. what is the youngest age covered by the seatbelt law)?",
-        options: ["Any age — even infants must be restrained","3 years old","6 years old","The law doesn't specify a minimum age"],
+        q: "A child under 3 years old is travelling in your car. What does the law require?",
+        options: ["Nothing — the seatbelt law only covers people aged 3 and older","The child must be secured in a suitable child restraint (car seat)","The child may sit on a belted adult's lap","The child must wear an adult seatbelt"],
         answer: 1,
-        explain: "Seatbelt rules cover persons 3 years of age and older. Children under 3 are not covered by the seatbelt regulation (though they should still be safely restrained).",
+        explain: "Since 1 May 2015 the regulations require a child under 3 to be secured in a suitable child restraint. Older children use a child restraint if one is available, otherwise a seatbelt, otherwise the rear seat. Older learner manuals still say the rule starts at age 3, which is out of date.",
       },
     ],
   },

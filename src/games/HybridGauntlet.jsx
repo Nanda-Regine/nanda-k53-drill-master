@@ -465,10 +465,10 @@ const TESTS = [
         explain: "Sidecar passengers MUST also wear helmets. The rider is responsible for ensuring passengers younger than 14 wear a helmet. At 12, it is the rider's responsibility.",
       },
       {
-        q: "At what age does the seatbelt law begin applying to a person?",
-        options: ["At any age — even infants","From age 3","From age 6","From age 1"],
+        q: "A child under 3 years old is travelling in your car. What does the law require?",
+        options: ["Nothing — the seatbelt law only covers people aged 3 and older","The child must be secured in a suitable child restraint (car seat)","The child may sit on a belted adult's lap","The child must wear an adult seatbelt"],
         answer: 1,
-        explain: "Seatbelt law applies to persons aged 3 and older. Under 3 years old, the seatbelt regulations technically do not cover the child — though they should still be safely restrained in an appropriate child seat.",
+        explain: "Since 1 May 2015 the regulations require a child under 3 to be secured in a suitable child restraint. Older children use a child restraint if one is available, otherwise a seatbelt, otherwise the rear seat. Older learner manuals still say the rule starts at age 3, which is out of date.",
       },
       {
         q: "Your helmet's chin strap is broken and cannot be fastened. May you ride your motorcycle?",
