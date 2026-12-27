@@ -250,7 +250,7 @@ export default function PDPPrep({ onBack, onPass }) {
       <div style={{ minHeight: '100vh', background: T.surface, color: T.text, fontFamily: T.font, padding: '0 0 80px' }}>
         {/* Header */}
         <div style={{ background: '#007A4D', padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <button onClick={onBack} style={{ background: 'none', border: 'none', color: '#fff', fontSize: 22, cursor: 'pointer' }}>←</button>
+          <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: '#fff', fontSize: 22, cursor: 'pointer' }}>←</button>
           <div>
             <div style={{ color: '#fff', fontWeight: 700, fontSize: 18 }}>PDP Prep Programme</div>
             <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13 }}>Professional Driving Permit</div>
@@ -355,7 +355,7 @@ export default function PDPPrep({ onBack, onPass }) {
     <div style={{ minHeight: '100vh', background: T.surface, color: T.text, fontFamily: T.font }}>
       {/* Header */}
       <div style={{ background: '#1a1a2e', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <button onClick={() => setScreen('dashboard')} style={{ background: 'none', border: 'none', color: '#fff', fontSize: 22, cursor: 'pointer' }}>←</button>
+        <button onClick={() => setScreen('dashboard')} aria-label="Back" style={{ background: 'none', border: 'none', color: '#fff', fontSize: 22, cursor: 'pointer' }}>←</button>
         <div style={{ flex: 1 }}>
           <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>{mod?.icon} {mod?.label}</div>
           <div style={{ color: '#FFB612', fontSize: 12 }}>Question {qIndex + 1} of {questions.length}</div>

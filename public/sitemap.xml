@@ -1336,4 +1336,25 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://k53drillmaster.co.za/terms.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://k53drillmaster.co.za/refunds.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://k53drillmaster.co.za/delete-account.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://k53drillmaster.co.za/accessibility.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
 </urlset>

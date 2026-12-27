@@ -127,7 +127,7 @@ export default function SpeedRecognition({ onBack }) {
     return (
       <div style={{ minHeight: '100dvh', background: T.bg, color: T.text, fontFamily: T.font }}>
         <div style={{ background: T.surface, borderBottom: `1px solid ${T.border}`, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
+          <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
           <span style={{ fontWeight: 800, fontSize: T.fontSizeLg }}>⚡ Speed Recognition</span>
         </div>
         <div style={{ maxWidth: 440, margin: '0 auto', padding: '32px 16px', textAlign: 'center' }}>
@@ -157,7 +157,7 @@ export default function SpeedRecognition({ onBack }) {
     <div style={{ minHeight: '100dvh', background: T.bg, color: T.text, fontFamily: T.font }}>
       {/* Header */}
       <div style={{ background: T.surface, borderBottom: `1px solid ${T.border}`, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, position: 'sticky', top: 0, zIndex: 10 }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
+        <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
         <span style={{ fontWeight: 800, fontSize: T.fontSizeLg }}>⚡ Speed Recognition</span>
         <span style={{ marginLeft: 'auto', color: T.gold, fontWeight: 700 }}>
           {score}/{qIdx} · Q{qIdx + 1}/{ROUNDS}
@@ -190,7 +190,7 @@ export default function SpeedRecognition({ onBack }) {
                 {round.card.value}
               </div>
               <div style={{ color: T.dim, fontSize: T.fontSizeLg, marginTop: 4 }}>{round.card.unit}</div>
-              <div style={{ marginTop: 24, color: T.border, fontSize: T.fontSize - 2 }}>
+              <div style={{ marginTop: 24, color: T.dim, fontSize: T.fontSize - 2 }}>
                 disappears in {(FLASH_MS / 1000).toFixed(1)}s…
               </div>
             </motion.div>

@@ -11,58 +11,8 @@ import { supabase } from '../supabase.js';
 
 // ── Legal documents ────────────────────────────────────────────────────────────
 const LEGAL_DOCS = {
-  privacy: {
-    title: 'Privacy Policy',
-    content: `PRIVACY POLICY — K53 Drill Master
-Last updated: March 2026
-
-1. DATA WE COLLECT
-All study data (progress, streaks, badges, quiz history) is stored locally on your device using browser localStorage. We do not upload your answers to any server.
-
-If you sign in with a magic link, we store your email address in our Supabase database solely to verify your subscription. We do not sell or share your email.
-
-Payment processing is handled by Paystack (monthly subscriptions) and PayFast (once-off Bundle and Lifetime payments). We never see or store your card details.
-
-2. ANALYTICS
-We use Vercel Analytics to track aggregate page views. No personally identifiable information is collected.
-
-3. YOUR RIGHTS
-Delete all local data via Settings → Reset all progress.
-To delete your account, email hello@creativelynanda.co.za.
-
-4. CONTACT
-Nandawula Kabali-Kagwa · hello@creativelynanda.co.za`,
-  },
-  terms: {
-    title: 'Terms of Service',
-    content: `TERMS OF SERVICE — K53 Drill Master
-Last updated: March 2026
-
-1. ACCEPTANCE
-By using K53 Drill Master you agree to these terms.
-
-2. SERVICE
-K53 Drill Master is an educational tool for the SA DLTC learner's licence test. We do not guarantee pass results.
-
-3. FREE TIER
-Free users receive a 30-day unlimited trial from first use.
-After the trial: up to ${DAILY_LIMIT} questions per day, free forever.
-The ${DAILY_LIMIT}-question daily limit resets at midnight each day.
-Each answered question (correct or wrong) counts toward the daily limit.
-
-4. PAID PLANS
-Processed via Paystack (monthly, ZAR) or PayFast (Bundle/Lifetime, ZAR). Monthly plans auto-renew. Lifetime plans are one-time.
-No refunds after activation.
-
-5. INTELLECTUAL PROPERTY
-Questions sourced from public DLTC manuals. App code is proprietary — do not copy or resell.
-
-6. LIABILITY
-Provided "as is". Not liable for test outcomes.
-
-7. CONTACT
-hello@creativelynanda.co.za`,
-  },
+  // Privacy, terms, refunds, deletion and accessibility open the public pages in /public
+  // (one up-to-date copy, also the URLs Google Play and PayFast ask for).
   disclaimer: {
     title: 'Disclaimer',
     content: `EDUCATIONAL DISCLAIMER
@@ -84,12 +34,16 @@ function LegalModal({ doc, onClose }) {
       style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.85)', zIndex: 9999, display: 'flex', alignItems: 'flex-end' }}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={doc.title}
+        onKeyDown={e => { if (e.key === 'Escape') onClose(); }}
         onClick={e => e.stopPropagation()}
         style={{ background: T.surface, borderRadius: '20px 20px 0 0', width: '100%', maxHeight: '82vh', display: 'flex', flexDirection: 'column' }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '18px 20px 14px', borderBottom: `1px solid ${T.border}` }}>
           <div style={{ fontWeight: 700, fontSize: 17, color: T.text, fontFamily: T.font }}>{doc.title}</div>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: T.dim, fontSize: 26, cursor: 'pointer', lineHeight: 1, padding: '0 4px' }}>×</button>
+          <button onClick={onClose} aria-label="Close" autoFocus style={{ background: 'none', border: 'none', color: T.text, fontSize: 26, cursor: 'pointer', lineHeight: 1, minWidth: 44, minHeight: 44 }}><span aria-hidden="true">×</span></button>
         </div>
         <div style={{ overflowY: 'auto', padding: '16px 20px 48px', flex: 1 }}>
           <pre style={{ fontFamily: T.font, fontSize: 13, color: T.dim, whiteSpace: 'pre-wrap', lineHeight: 1.8 }}>{doc.content}</pre>
@@ -194,6 +148,11 @@ export default function Settings({ onBack, onFontSizeChange }) {
 
   const ROW = ({ icon, label, sub, right, onClick, danger }) => (
     <div onClick={onClick}
+      {...(onClick ? {
+        role: 'button',
+        tabIndex: 0,
+        onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(e); } },
+      } : {})}
       style={{
         background: T.surfaceAlt, border: `1px solid ${danger ? '#DE383133' : T.border}`,
         borderRadius: 12, padding: '14px 16px', marginBottom: 10,
@@ -203,7 +162,7 @@ export default function Settings({ onBack, onFontSizeChange }) {
       onMouseEnter={e => { if (onClick) e.currentTarget.style.opacity = 0.85; }}
       onMouseLeave={e => e.currentTarget.style.opacity = 1}
     >
-      <span style={{ fontSize: 22, flexShrink: 0 }}>{icon}</span>
+      <span aria-hidden="true" style={{ fontSize: 22, flexShrink: 0 }}>{icon}</span>
       <div style={{ flex: 1 }}>
         <div style={{ fontWeight: 600, fontSize: T.fontSizeLg, color: danger ? '#f87171' : T.text }}>{label}</div>
         {sub && <div style={{ fontSize: T.fontSize - 2, color: T.dim, marginTop: 2 }}>{sub}</div>}
@@ -217,7 +176,7 @@ export default function Settings({ onBack, onFontSizeChange }) {
       {/* Header */}
       <div style={{ background: '#1a1a2e', padding: '20px 20px 20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.text, fontSize: 22, cursor: 'pointer' }}>←</button>
+          <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.text, fontSize: 22, cursor: 'pointer' }}>←</button>
           <div style={{ fontWeight: 700, fontSize: T.fontSizeXl }}>{t('settings_title')}</div>
         </div>
       </div>
@@ -404,14 +363,36 @@ export default function Settings({ onBack, onFontSizeChange }) {
           label="Privacy Policy"
           sub="How we handle your data"
           right="›"
-          onClick={() => setOpenLegal('privacy')}
+          onClick={() => { window.location.href = '/privacy.html'; }}
         />
         <ROW
           icon="📜"
           label="Terms of Service"
-          sub="Usage rules, free tier, refund policy"
+          sub="Usage rules, free tier, payments"
           right="›"
-          onClick={() => setOpenLegal('terms')}
+          onClick={() => { window.location.href = '/terms.html'; }}
+        />
+        <ROW
+          icon="↩️"
+          label="Refunds and cancellations"
+          sub="7-day cooling-off, how to cancel"
+          right="›"
+          onClick={() => { window.location.href = '/refunds.html'; }}
+        />
+        <ROW
+          icon="♿"
+          label="Accessibility"
+          sub="Our WCAG 2.2 AA goal, report a barrier"
+          right="›"
+          onClick={() => { window.location.href = '/accessibility.html'; }}
+        />
+        <ROW
+          icon="🧾"
+          label="Delete my account"
+          sub="Remove your account and personal data"
+          right="›"
+          danger
+          onClick={() => { window.location.href = '/delete-account.html'; }}
         />
         <ROW
           icon="⚠️"

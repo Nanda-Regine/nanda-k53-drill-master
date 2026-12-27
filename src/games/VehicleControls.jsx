@@ -247,7 +247,7 @@ export default function VehicleControls({ onBack, onPass }) {
       <div style={{ minHeight: '100vh', background: T.surface, color: T.text, fontFamily: T.font, fontSize: T.fontSize, paddingBottom: 60 }}>
         <div style={{ background: '#1a1a2e', padding: '20px 20px 20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.text, fontSize: 22, cursor: 'pointer' }}>←</button>
+            <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.text, fontSize: 22, cursor: 'pointer' }}>←</button>
             <div>
               <div style={{ fontWeight: 700, fontSize: T.fontSizeXl }}>Vehicle Controls Test</div>
               <div style={{ color: T.dim, fontSize: T.fontSize - 1, marginTop: 1 }}>{QUESTIONS.length} questions · {CATEGORIES.length} categories · 20 sec each</div>

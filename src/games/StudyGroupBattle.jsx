@@ -467,7 +467,7 @@ export default function StudyGroupBattle({ onBack, onPass }) {
         padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12,
         position: 'sticky', top: 0, zIndex: 10,
       }}>
-        <button onClick={screen === 'join' ? onBack : handleLeave} style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
+        <button onClick={screen === 'join' ? onBack : handleLeave} aria-label="Back" style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
         <span style={{ fontWeight: 800, fontSize: T.fontSizeLg }}>⚔️ Study Battle</span>
         {screen === 'lobby' && <span style={{ marginLeft: 'auto', color: T.gold, fontWeight: 700 }}>{roomCode}</span>}
       </div>

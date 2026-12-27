@@ -365,7 +365,7 @@ export default function PassWall({ onBack }) {
         top: 0,
         zIndex: 10,
       }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22, lineHeight: 1 }}>←</button>
+        <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22, lineHeight: 1 }}>←</button>
         <span style={{ fontSize: 20 }}>🏆</span>
         <div>
           <div style={{ fontWeight: 800, fontSize: T.fontSizeLg }}>Pass Wall</div>

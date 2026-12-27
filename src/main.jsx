@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Capacitor } from "@capacitor/core";
+import { MotionConfig } from "framer-motion";
 import App from "./App.jsx";
 import { LangProvider } from "./LangContext.jsx";
 
@@ -34,8 +35,12 @@ if (Capacitor.isNativePlatform()) {
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <LangProvider>
-      <App />
-    </LangProvider>
+    {/* reducedMotion="user": every framer-motion animation calms down when the
+        device asks for reduced motion (WCAG 2.3.3). */}
+    <MotionConfig reducedMotion="user">
+      <LangProvider>
+        <App />
+      </LangProvider>
+    </MotionConfig>
   </StrictMode>
 );

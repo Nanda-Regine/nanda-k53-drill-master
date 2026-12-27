@@ -16,23 +16,10 @@
     <meta name="google-site-verification" content="RLnGhx5EQxj9xCw4O-0ohlY9ZSoDnrk5Qnhlub6GyuI" />
     <meta name="msvalidate.01" content="25B3BED7B31C2C85D996EBA7003A02CB" />
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KF2HMVLN');</script>
+    <!-- Analytics (GTM, GA4, PostHog) load only after consent: see /consent.js -->
+    <script src="/consent.js" defer></script>
 
-    <!-- Google Analytics 4 (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8GYJWTM6F"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-B8GYJWTM6F');
-    </script>
 
-    <!-- PostHog Analytics -->
-    <script>
-      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]);t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+" (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-      posthog.init('phc_IbF9JpXRFHOBJ2s5dJWsmiqoop50yD8RlepKS4FPun1',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});
-    </script>
 
     <!-- Multilingual alternates -->
     <link rel="alternate" hreflang="en-ZA" href="https://k53drillmaster.co.za/" />
@@ -149,6 +136,12 @@
       body { background: #060D07; color: #E8EDE0; -webkit-font-smoothing: antialiased; }
       button { font-family: inherit; }
       #root { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .skip-link { position: fixed; top: 8px; left: 8px; z-index: 10000; padding: 10px 16px; border-radius: 8px; background: #FFB612; color: #060D07; font-weight: 700; text-decoration: none; transform: translateY(-200%); }
+      .skip-link:focus { transform: translateY(0); outline: 3px solid #fff; outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      }
       @keyframes fadeInDown {
         from { opacity: 0; transform: translateX(-50%) translateY(-14px); }
         to   { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -165,12 +158,11 @@
           <script src="https://js.sentry-cdn.com/e6fa52ca2fd75d19fee0898327795fbf.min.js" crossorigin="anonymous"></script>
       </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KF2HMVLN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div id="root">
       <!-- Static, crawlable fallback. React replaces this on mount; it also serves as a loading state and gives search engines real content on the first HTML fetch. -->
       <main style="max-width:820px;margin:0 auto;padding:40px 22px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;color:#E8EDE0;">
-        <p style="letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;color:#FFB612;margin-bottom:10px;">South Africa Â· English Â· Afrikaans Â· isiXhosa</p>
+        <p style="letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;color:#FFB612;margin-bottom:10px;">South Africa · English · Afrikaans · isiXhosa</p>
         <h1 style="font-size:30px;line-height:1.15;margin-bottom:14px;">K53 Learner's Licence Practice Tests — Free Online</h1>
         <p style="font-size:18px;color:#B9C4AE;">Pass your South African K53 learner's licence test first time. Practise <strong>1,000+ questions verified against the official DLTC, Rules of the Road and SARTSM manuals</strong>, with 160 real road-sign images and a full timed mock exam. Free — 10 questions every day.</p>
         <ul style="margin:22px 0;padding-left:20px;color:#CDD6C2;">
@@ -178,7 +170,7 @@
           <li>Road signs &amp; meanings, road rules, and vehicle controls</li>
           <li>Code 1 motorcycle, Code 8 light vehicle, Code 10 &amp; 14 heavy vehicle, and PDP prep</li>
           <li>Every answer audited against official South African driving documentation</li>
-          <li>Works offline Â· English, Afrikaans and isiXhosa</li>
+          <li>Works offline · English, Afrikaans and isiXhosa</li>
         </ul>
         <h2 style="font-size:20px;margin:26px 0 10px;">Frequently asked questions</h2>
         <h3 style="font-size:16px;margin-top:16px;">Is the K53 learner's test practice free?</h3>

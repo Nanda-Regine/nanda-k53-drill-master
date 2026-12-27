@@ -177,14 +177,14 @@ export default function NervesPanel({ onPlay, refreshKey }) {
         {/* Header row */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
           <div>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.5, color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', marginBottom: 2 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.5, color: 'rgba(255,255,255,0.65)', textTransform: 'uppercase', marginBottom: 2 }}>
               Nervous System
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <span style={{ fontSize: 12, fontWeight: 800, color: hCol, letterSpacing: 0.3 }}>
                 {healthLabel(sysH.status)}
               </span>
-              <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.3)' }}>
+              <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.65)' }}>
                 {isDormant ? '— start any game to activate' : `${sysH.trained}/6 nerves trained`}
               </span>
             </div>
@@ -214,7 +214,7 @@ export default function NervesPanel({ onPlay, refreshKey }) {
               {levelD.name} · {levelD.xp.toLocaleString()} XP
             </span>
             {levelD.nextLevel && (
-              <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.3)' }}>
+              <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.65)' }}>
                 {levelD.xpToNext} to {levelD.nextLevel.name}
               </span>
             )}
@@ -233,7 +233,7 @@ export default function NervesPanel({ onPlay, refreshKey }) {
       {/* Dormant CTA */}
       {isDormant && (
         <div style={{ padding: '10px 16px 16px', borderTop: '1px solid rgba(255,255,255,0.04)', marginTop: 8 }}>
-          <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)', lineHeight: 1.5, marginBottom: 8 }}>
+          <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.65)', lineHeight: 1.5, marginBottom: 8 }}>
             Play any game to activate your nervous system. Each answer trains a nerve.
           </div>
           <motion.button
@@ -264,10 +264,10 @@ export default function NervesPanel({ onPlay, refreshKey }) {
             justifyContent: 'center', gap: 6, cursor: 'pointer', fontFamily: 'system-ui,sans-serif',
           }}
         >
-          <span style={{ fontSize: 9, fontWeight: 700, color: 'rgba(255,255,255,0.3)', letterSpacing: 1 }}>
+          <span style={{ fontSize: 9, fontWeight: 700, color: 'rgba(255,255,255,0.65)', letterSpacing: 1 }}>
             {expanded ? 'HIDE' : 'ALL NERVES'}
           </span>
-          <motion.span animate={{ rotate: expanded ? 180 : 0 }} style={{ color: 'rgba(255,255,255,0.25)', fontSize: 10 }}>
+          <motion.span animate={{ rotate: expanded ? 180 : 0 }} style={{ color: 'rgba(255,255,255,0.65)', fontSize: 10 }}>
             ▾
           </motion.span>
         </motion.button>

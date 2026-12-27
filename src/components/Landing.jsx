@@ -186,7 +186,7 @@ export default function Landing({ onStart }) {
             style={{ width: '100%', background: GREEN, border: 'none', borderRadius: 14, padding: '20px', color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 18, cursor: 'pointer', boxShadow: '0 6px 24px rgba(0,122,77,0.35)', letterSpacing: 0.2, marginBottom: 12 }}>
             Start Free — No Signup →
           </motion.button>
-          <div style={{ textAlign: 'center', fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>
+          <div style={{ textAlign: 'center', fontSize: 11, color: 'rgba(255,255,255,0.65)' }}>
             No signup required · Works offline · R29/mo unlimited
           </div>
         </div>
@@ -196,7 +196,7 @@ export default function Landing({ onStart }) {
       <div style={{ padding: '28px 20px 36px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
           <div style={{ width: 7, height: 7, borderRadius: 99, background: '#4ade80', flexShrink: 0, animation: 'dotPulse 1.5s ease-in-out infinite' }} />
-          <span style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.35)', letterSpacing: 1.5, textTransform: 'uppercase' }}>Try it live — no signup needed</span>
+          <span style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.65)', letterSpacing: 1.5, textTransform: 'uppercase' }}>Try it live — no signup needed</span>
         </div>
 
         <AnimatePresence mode="wait">
@@ -209,7 +209,7 @@ export default function Landing({ onStart }) {
 
             {/* Card header */}
             <div style={{ background: 'rgba(255,182,18,0.04)', borderBottom: '1px solid rgba(255,255,255,0.05)', padding: '10px 16px', display: 'flex', alignItems: 'center' }}>
-              <span style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.32)', letterSpacing: 1, textTransform: 'uppercase' }}>
+              <span style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.65)', letterSpacing: 1, textTransform: 'uppercase' }}>
                 Road Signs Drill · Q{(demoIdx % 3) + 1} of 3
               </span>
             </div>
@@ -241,7 +241,7 @@ export default function Landing({ onStart }) {
                 })}
               </div>
 
-              <div style={{ padding: '14px 0 8px', fontSize: 10, color: 'rgba(255,255,255,0.2)', letterSpacing: 0.3 }}>{q.ref}</div>
+              <div style={{ padding: '14px 0 8px', fontSize: 10, color: 'rgba(255,255,255,0.65)', letterSpacing: 0.3 }}>{q.ref}</div>
             </div>
           </motion.div>
         </AnimatePresence>
@@ -268,7 +268,7 @@ export default function Landing({ onStart }) {
 
       {/* ── FEATURES ──────────────────────────────────────────────────────────── */}
       <div style={{ padding: '0 20px 36px' }}>
-        <div style={{ fontSize: 10, fontWeight: 800, color: 'rgba(255,255,255,0.3)', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 16 }}>
+        <div style={{ fontSize: 10, fontWeight: 800, color: 'rgba(255,255,255,0.65)', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 16 }}>
           Why it works
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -297,7 +297,7 @@ export default function Landing({ onStart }) {
           ].map((s, i) => (
             <div key={s.l} style={{ flex: 1, textAlign: 'center', padding: '20px 8px', borderRight: i < 2 ? '1px solid rgba(255,255,255,0.05)' : 'none' }}>
               <div style={{ fontSize: 28, fontWeight: 900, color: GOLD, lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>{s.n}</div>
-              <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.3)', marginTop: 5, letterSpacing: 0.3 }}>{s.l}</div>
+              <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.65)', marginTop: 5, letterSpacing: 0.3 }}>{s.l}</div>
             </div>
           ))}
         </div>
@@ -320,11 +320,11 @@ export default function Landing({ onStart }) {
                 {p.highlight && <div style={{ fontSize: 9, fontWeight: 800, color: '#4ade80', letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 6 }}>Most popular</div>}
                 <div style={{ fontWeight: 700, fontSize: 12, color: p.highlight ? '#4ade80' : 'rgba(232,234,242,0.35)', marginBottom: 6 }}>{p.label}</div>
                 <div style={{ fontWeight: 900, fontSize: 24, color: GOLD, lineHeight: 1 }}>
-                  {p.price}<span style={{ fontSize: 11, fontWeight: 400, color: 'rgba(255,255,255,0.25)' }}>{p.period}</span>
+                  {p.price}<span style={{ fontSize: 11, fontWeight: 400, color: 'rgba(255,255,255,0.65)' }}>{p.period}</span>
                 </div>
                 <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 5 }}>
                   {p.lines.map(l => (
-                    <div key={l} style={{ fontSize: 10, color: 'rgba(255,255,255,0.32)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <div key={l} style={{ fontSize: 10, color: 'rgba(255,255,255,0.65)', display: 'flex', alignItems: 'center', gap: 6 }}>
                       <span style={{ color: p.highlight ? '#4ade80' : 'rgba(255,255,255,0.2)', fontSize: 9, flexShrink: 0 }}>✓</span>{l}
                     </div>
                   ))}
@@ -332,7 +332,7 @@ export default function Landing({ onStart }) {
               </div>
             ))}
           </div>
-          <div style={{ textAlign: 'center', padding: '4px 14px 14px', fontSize: 10, color: 'rgba(255,255,255,0.18)' }}>
+          <div style={{ textAlign: 'center', padding: '4px 14px 14px', fontSize: 10, color: 'rgba(255,255,255,0.65)' }}>
             Pay via Paystack or PayFast · Card · EFT · SnapScan · Instant activation
           </div>
         </div>
@@ -348,7 +348,7 @@ export default function Landing({ onStart }) {
           style={{ width: '100%', background: GREEN, border: 'none', borderRadius: 14, padding: '19px', color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 17, cursor: 'pointer', boxShadow: '0 6px 24px rgba(0,122,77,0.4)', letterSpacing: 0.2 }}>
           Start Free Now →
         </motion.button>
-        <div style={{ textAlign: 'center', fontSize: 11, color: 'rgba(255,255,255,0.25)', marginTop: 9 }}>
+        <div style={{ textAlign: 'center', fontSize: 11, color: 'rgba(255,255,255,0.65)', marginTop: 9 }}>
           From R29/mo after trial · Cancel anytime
         </div>
       </motion.div>

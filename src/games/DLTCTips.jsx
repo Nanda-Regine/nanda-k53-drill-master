@@ -185,7 +185,7 @@ export default function DLTCTips({ onBack }) {
     <div style={{ minHeight: '100dvh', background: T.bg, color: T.text, fontFamily: T.font, paddingBottom: 40 }}>
       {/* Header */}
       <div style={{ background: T.surface, borderBottom: `1px solid ${T.border}`, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, position: 'sticky', top: 0, zIndex: 10 }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
+        <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
         <div>
           <div style={{ fontWeight: 800, fontSize: T.fontSizeLg }}>📌 DLTC Tips</div>
           <div style={{ color: T.dim, fontSize: T.fontSize - 2 }}>Community insider knowledge</div>

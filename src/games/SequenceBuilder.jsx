@@ -267,7 +267,7 @@ export default function SequenceBuilder({ onBack }) {
         padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12,
         position: 'sticky', top: 0, zIndex: 10,
       }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
+        <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
         <div style={{ flex: 1 }}>
           <div style={{ fontWeight: 800, fontSize: T.fontSizeLg }}>🔢 Sequence Builder</div>
           {screen === 'play' || screen === 'reveal' ? (

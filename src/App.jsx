@@ -229,8 +229,11 @@ function Sheet({ show, onClose, children }) {
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', zIndex: 9990, display: 'flex', alignItems: 'flex-end' }}
           onClick={onClose}
+          onKeyDown={e => { if (e.key === 'Escape') onClose(); }}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
             variants={sheetVariants} initial="hidden" animate="visible" exit="exit"
             style={{ width: '100%', maxHeight: '90vh', overflowY: 'auto' }}
             onClick={e => e.stopPropagation()}
@@ -545,7 +548,7 @@ export default function App() {
         </div>
       </header>
 
-      <main style={{ padding: '16px 16px 0' }}>
+      <main id="main-content" tabIndex={-1} style={{ padding: '16px 16px 0', outline: 'none' }}>
 
         {/* ── Hero: one primary action ─────────────────────────────────────────── */}
         <motion.div whileTap={{ scale: 0.98 }}
@@ -703,7 +706,7 @@ export default function App() {
         <div style={{ background: T.surface, borderRadius: '20px 20px 0 0', padding: 20 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
             <div style={{ fontWeight: 700, fontSize: T.fontSizeXl }}>{t('yourBadges')}</div>
-            <button onClick={() => setShowBadgeGrid(false)} style={{ background: 'none', border: 'none', color: T.dim, fontSize: 24, cursor: 'pointer' }}>×</button>
+            <button onClick={() => setShowBadgeGrid(false)} aria-label="Close badges" autoFocus style={{ background: 'none', border: 'none', color: T.text, fontSize: 24, cursor: 'pointer', minWidth: 44, minHeight: 44 }}><span aria-hidden="true">×</span></button>
           </div>
           <BadgeGrid />
           <div style={{ height: 20 }} />
