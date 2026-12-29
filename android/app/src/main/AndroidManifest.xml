@@ -45,5 +45,8 @@
 
     <!-- Permissions -->
 
+    <!-- INTERNET: sign-in, plans, AI explanations, community features. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- VIBRATE: short buzz on a right or wrong answer (src/utils/haptics.js). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 </manifest>

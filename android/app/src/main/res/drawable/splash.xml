@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch screen: K53 logo centred on its own background colour. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/ic_launcher_background" />
+    <item
+        android:drawable="@drawable/k53_logo"
+        android:width="240dp"
+        android:height="240dp"
+        android:gravity="center" />
+</layer-list>

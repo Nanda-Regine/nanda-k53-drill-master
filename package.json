@@ -11,7 +11,7 @@
     "test:api": "node --import ./tests/stubs/register.mjs --test \"tests/*.test.mjs\"",
     "build": "vite build",
     "preview": "vite preview",
-    "build:app": "vite build --mode capacitor",
+    "build:app": "vite build --mode capacitor && node scripts/strip-web-only.cjs",
     "cap:sync": "npm run build:app && cap sync",
     "cap:android": "npm run cap:sync && cap open android",
     "eas-build-post-install": "node scripts/eas-store-build.cjs"
@@ -21,8 +21,6 @@
     "@capacitor/browser": "^8.0.3",
     "@capacitor/core": "^8.4.1",
     "@capacitor/haptics": "^8.0.2",
-    "@capacitor/local-notifications": "^8.2.0",
-    "@capacitor/push-notifications": "^8.1.1",
     "@capacitor/splash-screen": "^8.0.1",
     "@capacitor/status-bar": "^8.0.2",
     "@capgo/native-purchases": "8.11.2",
