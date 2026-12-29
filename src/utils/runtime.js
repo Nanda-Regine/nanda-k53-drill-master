@@ -16,22 +16,21 @@ export function isNative() {
   try { return Capacitor.isNativePlatform(); } catch { return false; }
 }
 
+/** True only in the Huawei AppGallery build of the Android app (no in-app purchase). */
+export function isAppGallery() {
+  return isNative() && import.meta.env.VITE_APP_STORE === 'appgallery';
+}
+
 /** Prefix for /api/* calls: '' on web (same-origin), prod origin in the native shell. */
 export function apiBase() {
   return isNative() ? PROD_ORIGIN : '';
 }
 
 /**
- * Open PayFast checkout. On web we navigate the tab; in the native shell we
- * open the system browser so the app isn't hijacked — the server-side ITN
- * webhook activates the subscription regardless, and the user signs in to sync.
+ * Open the web checkout (PayFast / Paystack). Web only: store builds must never send a
+ * learner to a web payment, so inside the Android app this does nothing.
  */
 export async function openCheckout(plan) {
-  const url = `${apiBase()}/api/checkout?plan=${plan}`;
-  if (isNative()) {
-    const { Browser } = await import('@capacitor/browser');
-    await Browser.open({ url });
-  } else {
-    window.location.href = url;
-  }
+  if (isNative()) return;
+  window.location.href = `/api/checkout?plan=${plan}`;
 }

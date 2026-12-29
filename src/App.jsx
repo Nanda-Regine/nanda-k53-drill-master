@@ -58,7 +58,7 @@ import { recordStudyDay, getStreak } from './utils/streakTracker.js';
 import { getWeakNerves, getTotals } from './utils/masteryStore.js';
 import { sfx } from './utils/sounds.js';
 import { supabase } from './supabase.js';
-import { apiBase, openCheckout, isNative } from './utils/runtime.js';
+import { apiBase, openCheckout, isNative, isAppGallery } from './utils/runtime.js';
 import { hasPlayBilling, syncPlayPurchases } from './utils/playBilling.js';
 import StorePaywall from './components/StorePaywall.jsx';
 import {
@@ -443,8 +443,8 @@ export default function App() {
   }, []);
 
   const handleGameSelect = useCallback((game) => {
-    // Native (store) build has no in-app purchase: premium/PDP stay locked for
-    // non-subscribers, but we never surface a paywall.
+    // Store apps never open the web checkout: the Play build opens Google Play Billing,
+    // the AppGallery build only explains that the drill is locked.
     if (game.tier === 'pdp' && !hasPDPAccess()) { if (isNative()) setNativeLocked(game.label || 'This drill'); else setShowPaywall(true); return; }
     if (game.tier === 'premium' && tier === TIERS.FREE) { if (isNative()) setNativeLocked(game.label || 'This drill'); else setShowPaywall(true); return; }
     recordStudyDay();
@@ -772,8 +772,8 @@ export default function App() {
       <Sheet show={!!nativeLocked && !hasPlayBilling()} onClose={() => setNativeLocked(null)}>
         <div style={{ textAlign: 'center', padding: '8px 4px 4px' }}>
           <div style={{ fontSize: 40, marginBottom: 8 }}>🔒</div>
-          <div style={{ fontWeight: 800, fontSize: 18, color: T.text, marginBottom: 8 }}>{nativeLocked} is a Premium drill</div>
-          <div style={{ color: T.dim, fontSize: 14, lineHeight: 1.5, marginBottom: 18 }}>Premium drills open for Premium members. Your free practice questions are on the home screen every day.</div>
+          <div style={{ fontWeight: 800, fontSize: 18, color: T.text, marginBottom: 8 }}>{nativeLocked} is locked</div>
+          <div style={{ color: T.dim, fontSize: 14, lineHeight: 1.5, marginBottom: 18 }}>This drill is not part of free practice. If your K53 account already includes it, sign in and it opens.</div>
           <button onClick={() => setNativeLocked(null)} style={{ minHeight: 48, width: '100%', borderRadius: 12, border: 'none', background: T.gold, color: '#060D07', fontWeight: 800, fontSize: 15, cursor: 'pointer' }}>Back to free practice</button>
         </div>
       </Sheet>
@@ -839,12 +839,14 @@ function GameCard({ game, index, tier, onSelect }) {
     <motion.div
       custom={index} variants={cardVariants} initial="hidden" animate="visible"
       whileTap={!locked ? { scale: 0.975 } : {}}
-      onClick={() => !locked && onSelect(game)}
+      // In the store apps a locked card is tappable: it opens the Play paywall, or the
+      // AppGallery explanation. On the website it stays inert, as before.
+      onClick={() => (!locked || isNative()) && onSelect(game)}
       style={{
         background: T.surfaceAlt,
         border: `1px solid ${T.border}`,
         borderRadius: 16, marginBottom: 8,
-        cursor: locked ? 'default' : 'pointer',
+        cursor: locked && !isNative() ? 'default' : 'pointer',
         opacity: locked ? 0.45 : 1,
         position: 'relative', overflow: 'hidden',
         boxShadow: !locked ? `0 1px 3px rgba(0,0,0,0.4)` : 'none',
@@ -867,7 +869,7 @@ function GameCard({ game, index, tier, onSelect }) {
               <span style={{
                 background: 'rgba(255,255,255,0.05)', color: T.dim, borderRadius: 6,
                 padding: '1px 7px', fontSize: T.fontSize - 3, border: `1px solid ${T.border}`,
-              }}>🔒 {t('upgradeLabel')}</span>
+              }}>{isAppGallery() ? '🔒 Locked' : isNative() ? '🔒 Premium' : <>🔒 {t('upgradeLabel')}</>}</span>
             )}
           </div>
           <div style={{ color: T.dim, fontSize: T.fontSize - 2, lineHeight: 1.45 }}>{game.desc}</div>

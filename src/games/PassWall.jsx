@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { T } from '../theme.js';
 import { sfx } from '../utils/sounds.js';
+import ReportButton from '../components/ReportButton.jsx';
+import { getBlocked, blockAuthor, isBlocked } from '../utils/reports.js';
 import { hapticPass } from '../utils/haptics.js';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -28,7 +30,7 @@ function pct(score, total) {
 }
 
 // ── Post card ─────────────────────────────────────────────────────────────────
-function PostCard({ post, onLike, liked }) {
+function PostCard({ post, onBlock, onLike, liked }) {
   const isPass = post.type === 'pass';
   const isTip  = post.type === 'tip';
   const isAch  = post.type === 'achievement';
@@ -101,6 +103,7 @@ function PostCard({ post, onLike, liked }) {
           ❤️ {post.likes + (liked ? 1 : 0)}
         </button>
       </div>
+      <ReportButton what="post" details={`Pass Wall post id: ${post.id}\nText: ${post.content}`} onBlock={() => onBlock(post.user_id || post.id)} />
     </motion.div>
   );
 }
@@ -232,6 +235,7 @@ function ComposeForm({ onPost, userId }) {
           }}
         >{posting ? 'Posting…' : 'Post'}</button>
       </div>
+      <div style={{ color: T.dim, fontSize: 11, marginTop: 8 }}>By posting you agree to the community rules in our <a href="/terms.html" style={{ color: T.gold }}>Terms</a>.</div>
     </div>
   );
 }
@@ -248,6 +252,7 @@ export default function PassWall({ onBack }) {
   const [supabase, setSupabase] = useState(null);
   const [userId, setUserId]     = useState(null);
   const [showCompose, setShowCompose] = useState(false);
+  const [blocked, setBlocked] = useState(getBlocked);
   const isMounted = useRef(true);
 
   useEffect(() => {
@@ -276,7 +281,7 @@ export default function PassWall({ onBack }) {
       if (supabase) {
         const { data, error } = await supabase
           .from('community_posts')
-          .select('id,type,content,score,total,exam_type,likes,created_at')
+          .select('id,user_id,type,content,score,total,exam_type,likes,created_at')
           .in('type', ['pass', 'tip', 'achievement'])
           .is('deleted_at', null)
           .order('created_at', { ascending: false })
@@ -413,9 +418,10 @@ export default function PassWall({ onBack }) {
 
         {/* Feed */}
         <AnimatePresence>
-          {posts.map(post => (
+          {posts.filter(post => !isBlocked(blocked, post.user_id, post.id)).map(post => (
             <PostCard
               key={post.id}
+              onBlock={(key) => setBlocked(blockAuthor(key))}
               post={post}
               onLike={handleLike}
               liked={!!liked[post.id]}

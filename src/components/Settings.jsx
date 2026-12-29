@@ -5,8 +5,8 @@ import { resetStreak } from '../utils/streakTracker.js';
 import { resetSR } from '../utils/spacedRepetition.js';
 import { useLang } from '../LangContext.jsx';
 import { isSoundEnabled, setSoundEnabled, sfx } from '../utils/sounds.js';
-import { isPremium, isInFreeTrial, daysLeftInTrial, getRemainingToday, DAILY_LIMIT } from '../freemium.js';
-import { isNative } from '../utils/runtime.js';
+import { isPremium, isInFreeTrial, daysLeftInTrial, getRemainingToday, getPremiumPlan, DAILY_LIMIT } from '../freemium.js';
+import { isNative, isAppGallery } from '../utils/runtime.js';
 import { hasPlayBilling, syncPlayPurchases } from '../utils/playBilling.js';
 
 const PLAY_PACKAGE = 'za.co.k53drillmaster';
@@ -26,7 +26,7 @@ Questions are based on the publicly available K53 manuals (Rules of the Road and
 
 Always study the official manuals alongside this app.
 
-The ${DAILY_LIMIT}-question free daily limit exists to keep the service sustainable. Upgrade for unlimited access.`,
+The ${DAILY_LIMIT}-question free daily limit exists to keep the service sustainable.${isNative() ? '' : ' Upgrade for unlimited access.'}`,
   },
 };
 
@@ -361,9 +361,15 @@ export default function Settings({ onBack, onFontSizeChange }) {
               <div>
                 <div style={{ fontWeight: 700, fontSize: T.fontSizeLg, color: '#4ade80' }}>Free Trial — Unlimited</div>
                 <div style={{ fontSize: T.fontSize - 2, color: T.dim, marginTop: 2 }}>
-                  {daysLeft} day{daysLeft !== 1 ? 's' : ''} remaining · All features unlocked
+                  {daysLeft} day{daysLeft !== 1 ? 's' : ''} remaining · Unlimited questions
                 </div>
               </div>
+              {hasPlayBilling() && !getPremiumPlan() && (
+                <button onClick={() => window.dispatchEvent(new Event('k53:open-paywall'))}
+                  style={{ marginLeft: 'auto', minHeight: 44, padding: '0 14px', borderRadius: 10, border: 'none', background: T.gold, color: '#060D07', fontWeight: 800, fontSize: T.fontSize - 1, cursor: 'pointer' }}>
+                  See plans
+                </button>
+              )}
             </div>
           ) : (
             <div>
@@ -427,17 +433,19 @@ export default function Settings({ onBack, onFontSizeChange }) {
         <ROW
           icon="📜"
           label="Terms of Service"
-          sub="Usage rules, free tier, payments"
+          sub="Usage rules, free tier, community rules"
           right="›"
           onClick={() => { window.location.href = '/terms.html'; }}
         />
-        <ROW
-          icon="↩️"
-          label="Refunds and cancellations"
-          sub="7-day cooling-off, how to cancel"
-          right="›"
-          onClick={() => { window.location.href = '/refunds.html'; }}
-        />
+        {!isAppGallery() && (
+          <ROW
+            icon="↩️"
+            label="Refunds and cancellations"
+            sub="7-day cooling-off, how to cancel"
+            right="›"
+            onClick={() => { window.location.href = '/refunds.html'; }}
+          />
+        )}
         <ROW
           icon="♿"
           label="Accessibility"

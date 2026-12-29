@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { T } from '../theme.js';
 import { sfx } from '../utils/sounds.js';
+import ReportButton from '../components/ReportButton.jsx';
+import { getBlocked, blockAuthor, isBlocked } from '../utils/reports.js';
 
 const PAGE_SIZE = 12;
 
@@ -17,7 +19,7 @@ function timeAgo(iso) {
 }
 
 // ── QA Card ───────────────────────────────────────────────────────────────────
-function QACard({ item, onVote, voted, onAnswer, isExpanded, onToggle }) {
+function QACard({ item, onBlock, onVote, voted, onAnswer, isExpanded, onToggle }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -72,6 +74,12 @@ function QACard({ item, onVote, voted, onAnswer, isExpanded, onToggle }) {
                   No answer yet — be the first to help!
                 </div>
               )}
+
+              <ReportButton
+                what="question"
+                details={`Community Q&A post id: ${item.id}\nQuestion: ${item.question}\nAnswer: ${item.answer || ''}`}
+                onBlock={() => onBlock(item.user_id || item.id)}
+              />
 
               {/* Actions */}
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -163,6 +171,7 @@ export default function CommunityQA({ onBack }) {
   const [showAsk, setShowAsk]   = useState(false);
   const [askText, setAskText]   = useState('');
   const [asking, setAsking]     = useState(false);
+  const [blocked, setBlocked]   = useState(getBlocked);
   const [supabase, setSupabase] = useState(null);
   const [userId, setUserId]     = useState(null);
   const isMounted = useRef(true);
@@ -185,7 +194,7 @@ export default function CommunityQA({ onBack }) {
       if (supabase) {
         let q = supabase
           .from('community_posts')
-          .select('id,type,content,explanation,votes,answered,created_at')
+          .select('id,user_id,type,content,explanation,votes,answered,created_at')
           .eq('type', 'question')
           .is('deleted_at', null)
           .order('votes', { ascending: false })
@@ -194,7 +203,7 @@ export default function CommunityQA({ onBack }) {
         const { data, error } = await q;
         if (error) throw error;
         rows = (data || []).map(r => ({
-          id: r.id, question: r.content, answer: r.explanation,
+          id: r.id, user_id: r.user_id, question: r.content, answer: r.explanation,
           votes: r.votes || 0, answered: !!r.answered, created_at: r.created_at,
         }));
       } else {
@@ -301,6 +310,7 @@ export default function CommunityQA({ onBack }) {
                   placeholder="What K53 question is confusing you? Be specific…"
                   style={{ width: '100%', background: T.surface, color: T.text, border: `1px solid ${T.border}`, borderRadius: T.radius, padding: '10px 12px', fontSize: T.fontSize, resize: 'none', fontFamily: T.font, boxSizing: 'border-box', marginBottom: 10 }}
                 />
+                <div style={{ color: T.dim, fontSize: 11, marginBottom: 10 }}>By posting you agree to the community rules in our <a href="/terms.html" style={{ color: T.gold }}>Terms</a>.</div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
                   <button onClick={() => setShowAsk(false)} style={{ background: 'none', border: `1px solid ${T.border}`, borderRadius: 99, padding: '7px 18px', color: T.dim, cursor: 'pointer' }}>Cancel</button>
                   <button onClick={handleAsk} disabled={asking || askText.trim().length < 10} style={{ background: askText.trim().length < 10 ? T.border : T.blue, color: '#fff', border: 'none', borderRadius: 99, padding: '7px 20px', cursor: asking || askText.trim().length < 10 ? 'default' : 'pointer', fontWeight: 700 }}>
@@ -335,9 +345,10 @@ export default function CommunityQA({ onBack }) {
           </div>
         ) : (
           <>
-            {items.map(item => (
+            {items.filter(item => !isBlocked(blocked, item.user_id, item.id)).map(item => (
               <QACard
                 key={item.id}
+                onBlock={(key) => setBlocked(blockAuthor(key))}
                 item={item}
                 onVote={handleVote}
                 voted={!!voted[item.id]}

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { T } from "../theme.js";
-import { apiBase } from "../utils/runtime.js";
-import { signInWithGoogle, sendMagicLink } from "../utils/nativeAuth.js";
+import { apiBase, isNative } from "../utils/runtime.js";
+import { signInWithGoogle, sendMagicLink, signInWithPassword } from "../utils/nativeAuth.js";
 
 // ── AuthModal ─────────────────────────────────────────────────────────────────
 // Props:
@@ -16,6 +16,10 @@ export default function AuthModal({ onClose, claimToken, heading }) {
   // POPIA s35: under-18 learners need a parent or guardian's consent. A simple
   // confirmation, no ID or date of birth is collected.
   const [ageOk, setAgeOk] = useState(false);
+  // Store apps only: email + password, for accounts that have a password.
+  const [usePassword, setUsePassword] = useState(false);
+  const [password, setPassword] = useState("");
+  const native = isNative();
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape") onClose(); };
@@ -73,6 +77,14 @@ export default function AuthModal({ onClose, claimToken, heading }) {
         setErrorMsg("Network error. Please try again.");
         setUiState("error");
       }
+    } else if (usePassword) {
+      try {
+        await signInWithPassword(trimmed, password);
+        onClose();
+      } catch {
+        setErrorMsg("That email and password did not match. Try again, or use the email link.");
+        setUiState("error");
+      }
     } else {
       // Returning subscriber — send a plain magic link
       try {
@@ -118,7 +130,7 @@ export default function AuthModal({ onClose, claimToken, heading }) {
           color: T.gold, fontSize: 11, letterSpacing: 4,
           fontFamily: T.mono, textTransform: "uppercase", marginBottom: 10,
         }}>
-          {isClaiming ? "Claim Your Subscription" : (heading || "Subscriber Sign In")}
+          {isClaiming ? "Claim Your Subscription" : (heading || (native ? "Sign In" : "Subscriber Sign In"))}
         </div>
 
         {uiState !== "sent" ? (
@@ -127,12 +139,14 @@ export default function AuthModal({ onClose, claimToken, heading }) {
               color: T.white, fontSize: 20, fontWeight: 700,
               marginBottom: 10, lineHeight: 1.3,
             }}>
-              {isClaiming ? "Enter your email to activate" : "Sign in with Magic Link"}
+              {isClaiming ? "Enter your email to activate" : usePassword ? "Sign in with your password" : "Sign in with Magic Link"}
             </h2>
             <p style={{ color: T.dim, fontSize: 13, lineHeight: 1.6, marginBottom: 22 }}>
               {isClaiming
                 ? "We'll create your account and email you a one-click sign-in link. Use it on any device to get UNLIMITED access."
-                : "Enter your email. We'll send you a one-click sign-in link — no password needed."
+                : usePassword
+                  ? "Enter the email and password for your account."
+                  : "Enter your email. We'll send you a one-click sign-in link — no password needed."
               }
             </p>
 
@@ -207,6 +221,23 @@ export default function AuthModal({ onClose, claimToken, heading }) {
               }}
             />
 
+            {usePassword && !isClaiming && (
+              <>
+                <label htmlFor="auth-password" style={{ display: "block", textAlign: "left", color: T.text, fontSize: 12, marginBottom: 6 }}>
+                  Password
+                </label>
+                <input
+                  id="auth-password"
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => { setPassword(e.target.value); setUiState("idle"); }}
+                  onKeyDown={handleKey}
+                  style={{ width: "100%", boxSizing: "border-box", background: T.surfaceAlt, border: `1px solid ${T.border}`, borderRadius: 4, padding: "12px 14px", fontSize: 15, color: T.text, fontFamily: T.font, marginBottom: 8 }}
+                />
+              </>
+            )}
+
             {uiState === "error" && (
               <p id="auth-error" role="alert" style={{ color: T.red, fontSize: 12, marginBottom: 10, textAlign: "left" }}>
                 {errorMsg}
@@ -228,9 +259,18 @@ export default function AuthModal({ onClose, claimToken, heading }) {
             >
               {uiState === "loading"
                 ? "Activating…"
-                : isClaiming ? "Activate My Account →" : "Send Magic Link →"
+                : isClaiming ? "Activate My Account →" : usePassword ? "Sign in →" : "Send Magic Link →"
               }
             </button>
+
+            {native && !isClaiming && (
+              <button
+                onClick={() => { setUsePassword((v) => !v); setUiState("idle"); }}
+                style={{ width: "100%", minHeight: 44, background: "none", border: "none", color: T.gold, fontSize: 13, cursor: "pointer", fontFamily: T.font, textDecoration: "underline", marginBottom: 8 }}
+              >
+                {usePassword ? "Use an email sign-in link instead" : "Sign in with a password"}
+              </button>
+            )}
 
             <button
               onClick={onClose}
@@ -257,7 +297,7 @@ export default function AuthModal({ onClose, claimToken, heading }) {
               {email.trim().toLowerCase()}
             </p>
             <p style={{ color: T.dim, fontSize: 13, lineHeight: 1.6, marginBottom: 22 }}>
-              Click the link in the email to sign in. Your unlimited access is ready on any device.
+              {native ? "Open the link on this phone to sign in." : "Click the link in the email to sign in. Your unlimited access is ready on any device."}
             </p>
             <button
               onClick={onClose}
@@ -276,7 +316,7 @@ export default function AuthModal({ onClose, claimToken, heading }) {
         <p style={{ color: T.dim, fontSize: 11, marginTop: 16, fontFamily: T.mono }}>
           {isClaiming
             ? "Your payment is confirmed · This just saves your access across devices"
-            : <><a href="https://wa.me/27842916742" target="_blank" rel="noreferrer" style={{ color: T.dim }}>WhatsApp support</a>{heading ? null : " · Subscribers only"}</>
+            : <><a href="https://wa.me/27842916742" target="_blank" rel="noreferrer" style={{ color: T.dim }}>WhatsApp support</a>{heading || native ? null : " · Subscribers only"}</>
           }
         </p>
       </div>

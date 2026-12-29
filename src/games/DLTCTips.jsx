@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { T } from '../theme.js';
 import { sfx } from '../utils/sounds.js';
+import ReportButton from '../components/ReportButton.jsx';
+import { getBlocked, blockAuthor, isBlocked } from '../utils/reports.js';
 
 // ── SA Provinces ──────────────────────────────────────────────────────────────
 const PROVINCES = ['Any', 'Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo', 'Mpumalanga', 'Northern Cape', 'North West', 'Western Cape'];
@@ -12,7 +14,7 @@ const PROVINCES = ['Any', 'Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Nata
 const MOCK_TIPS = [];
 
 // ── Tip card ──────────────────────────────────────────────────────────────────
-function TipCard({ tip, onUpvote, upvoted }) {
+function TipCard({ tip, onUpvote, upvoted, onBlock }) {
   const timeAgo = (iso) => {
     const d = Math.floor((Date.now() - new Date(iso)) / 86400000);
     return d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d}d ago`;
@@ -62,6 +64,11 @@ function TipCard({ tip, onUpvote, upvoted }) {
       >
         👍 {tip.upvotes + (upvoted ? 1 : 0)} helpful
       </button>
+      <ReportButton
+        what="tip"
+        details={`DLTC tip id: ${tip.id}\nDLTC: ${tip.dltc_name}\nText: ${tip.tip_text}`}
+        onBlock={() => onBlock(tip.user_id || tip.id)}
+      />
     </motion.div>
   );
 }
@@ -110,6 +117,7 @@ function SubmitForm({ onSubmit }) {
       <button onClick={submit} disabled={submitting} style={{ background: T.gold, color: '#000', border: 'none', borderRadius: 99, padding: '10px 24px', cursor: submitting ? 'default' : 'pointer', fontWeight: 700, fontSize: T.fontSize }}>
         {submitting ? 'Submitting…' : 'Submit Tip'}
       </button>
+      <div style={{ color: T.dim, fontSize: 11, marginTop: 8 }}>By posting you agree to the community rules in our <a href="/terms.html" style={{ color: T.gold }}>Terms</a>.</div>
     </div>
   );
 }
@@ -120,6 +128,7 @@ export default function DLTCTips({ onBack }) {
   const [loading, setLoading]     = useState(true);
   const [province, setProvince]   = useState('Any');
   const [showSubmit, setShowSubmit] = useState(false);
+  const [blocked, setBlocked]     = useState(getBlocked);
   const [upvoted, setUpvoted]     = useState(() => {
     try { return JSON.parse(localStorage.getItem('k53_upvoted_tips') || '{}'); } catch { return {}; }
   });
@@ -141,7 +150,7 @@ export default function DLTCTips({ onBack }) {
     setLoading(true);
     try {
       if (supabase) {
-        let q = supabase.from('dltc_tips').select('id,province,city,dltc_name,tip_text,upvotes,verified,created_at').is('deleted_at', null).order('upvotes', { ascending: false }).limit(30);
+        let q = supabase.from('dltc_tips').select('id,user_id,province,city,dltc_name,tip_text,upvotes,verified,created_at').is('deleted_at', null).order('upvotes', { ascending: false }).limit(30);
         if (province !== 'Any') q = q.eq('province', province);
         const { data, error } = await q;
         if (error) throw error;
@@ -228,7 +237,7 @@ export default function DLTCTips({ onBack }) {
           </div>
         ) : (
           <AnimatePresence>
-            {tips.map(tip => <TipCard key={tip.id} tip={tip} onUpvote={handleUpvote} upvoted={!!upvoted[tip.id]} />)}
+            {tips.filter(tip => !isBlocked(blocked, tip.user_id, tip.id)).map(tip => <TipCard key={tip.id} tip={tip} onUpvote={handleUpvote} upvoted={!!upvoted[tip.id]} onBlock={(key) => setBlocked(blockAuthor(key))} />)}
           </AnimatePresence>
         )}
       </div>

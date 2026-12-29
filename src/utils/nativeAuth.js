@@ -42,6 +42,16 @@ export async function sendMagicLink(email) {
   if (error) throw error;
 }
 
+/**
+ * Password sign-in for accounts that have a password set (store reviewer accounts are
+ * created this way: a one-time email link cannot be reused by a reviewer).
+ */
+export async function signInWithPassword(email, password) {
+  if (!supabase) throw new Error('Auth service unavailable. Contact us on WhatsApp.');
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+}
+
 let _bound = false;
 /** Register the deep-link listener that completes sign-in on native. Safe to call once. */
 export async function initDeepLinkAuth() {

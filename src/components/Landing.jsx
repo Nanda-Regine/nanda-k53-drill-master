@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { T } from '../theme.js';
+import { isNative } from '../utils/runtime.js';
 
 const CSS = `
   @keyframes roadFlow {
@@ -102,6 +103,8 @@ export default function Landing({ onStart }) {
   const [demoIdx, setDemoIdx] = useState(0);
   const [chosen, setChosen] = useState(null);
   const q = DEMO[demoIdx % DEMO.length];
+  // The store apps show no prices and no web payment methods (store payment rules).
+  const native = isNative();
 
   const handleAnswer = (idx) => {
     if (chosen !== null) return;
@@ -187,7 +190,7 @@ export default function Landing({ onStart }) {
             Start Free — No Signup →
           </motion.button>
           <div style={{ textAlign: 'center', fontSize: 11, color: 'rgba(255,255,255,0.65)' }}>
-            No signup required · Works offline · R29/mo unlimited
+            {native ? 'No signup required · Works offline' : 'No signup required · Works offline · R29/mo unlimited'}
           </div>
         </div>
       </div>
@@ -303,8 +306,8 @@ export default function Landing({ onStart }) {
         </div>
       </div>
 
-      {/* ── PRICING ───────────────────────────────────────────────────────────── */}
-      <div style={{ padding: '0 20px 24px' }}>
+      {/* ── PRICING (website only) ────────────────────────────────────────────── */}
+      {!native && <div style={{ padding: '0 20px 24px' }}>
         <div style={{ background: SURFACE, border: '1px solid rgba(255,255,255,0.07)', borderRadius: 20, overflow: 'hidden' }}>
           <div style={{ padding: '20px 18px 16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
             <div style={{ fontWeight: 900, fontSize: 20, color: TEXT, marginBottom: 4 }}>Simple pricing</div>
@@ -336,7 +339,7 @@ export default function Landing({ onStart }) {
             Pay via Paystack or PayFast · Card · EFT · SnapScan · Instant activation
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* ── STICKY CTA ────────────────────────────────────────────────────────── */}
       <motion.div
@@ -349,7 +352,7 @@ export default function Landing({ onStart }) {
           Start Free Now →
         </motion.button>
         <div style={{ textAlign: 'center', fontSize: 11, color: 'rgba(255,255,255,0.65)', marginTop: 9 }}>
-          From R29/mo after trial · Cancel anytime
+          {native ? 'Practise every day, a few minutes at a time' : 'From R29/mo after trial · Cancel anytime'}
         </div>
       </motion.div>
     </div>

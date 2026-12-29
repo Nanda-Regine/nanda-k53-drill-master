@@ -19,8 +19,7 @@ if (!process.env.VITE_SUPABASE_URL || !process.env.VITE_SUPABASE_ANON_KEY) {
 if (store === 'appgallery') {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
   const plugins = Object.keys({ ...pkg.dependencies })
-    // push-notifications is unused and pulls in Firebase (Google services): not on Huawei.
-    .filter((n) => n.startsWith('@capacitor/') && !['@capacitor/core', '@capacitor/android', '@capacitor/cli', '@capacitor/ios', '@capacitor/push-notifications'].includes(n));
+    .filter((n) => n.startsWith('@capacitor/') && !['@capacitor/core', '@capacitor/android', '@capacitor/cli', '@capacitor/ios'].includes(n));
   const cfg = JSON.parse(fs.readFileSync('capacitor.config.json', 'utf8'));
   cfg.includePlugins = plugins;
   fs.writeFileSync('capacitor.config.json', JSON.stringify(cfg, null, 2));
@@ -29,6 +28,7 @@ if (store === 'appgallery') {
 
 console.log(`[eas-store-build] building the ${store} bundle`);
 run('npx vite build --mode capacitor');
+run('node scripts/strip-web-only.cjs');
 run('npx cap sync android');
 
 // Capacitor 8 compiles with Java 21; EAS images ship Java 17 (Dec 2026). Fetch Temurin 21
