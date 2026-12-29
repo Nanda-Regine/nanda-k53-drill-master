@@ -8,6 +8,8 @@ import claim from '../api/claim.js';
 import health from '../api/health.js';
 import itn from '../api/itn.js';
 import paystackWebhook from '../api/paystack-webhook.js';
+import playBillingRtdn from '../api/play-billing-rtdn.js';
+import playBillingVerify from '../api/play-billing-verify.js';
 import verify from '../api/verify.js';
 
 const ROUTES = {
@@ -17,6 +19,8 @@ const ROUTES = {
   '/api/health': health,
   '/api/itn': itn,
   '/api/paystack-webhook': paystackWebhook,
+  '/api/play-billing/rtdn': playBillingRtdn,
+  '/api/play-billing/verify': playBillingVerify,
   '/api/verify': verify,
 };
 

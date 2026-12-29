@@ -7,8 +7,10 @@
  */
 import { Capacitor } from '@capacitor/core';
 
-// Canonical production origin (matches server SITE_URL default).
-export const PROD_ORIGIN = 'https://k53drillmaster.co.za';
+// Canonical production origin. Must be www: the Worker 308-redirects the apex to www,
+// and a browser will not follow a redirect on a CORS preflight, so signed-in API calls
+// from the app (e.g. /api/play-billing/verify) would fail against the apex.
+export const PROD_ORIGIN = 'https://www.k53drillmaster.co.za';
 
 export function isNative() {
   try { return Capacitor.isNativePlatform(); } catch { return false; }
