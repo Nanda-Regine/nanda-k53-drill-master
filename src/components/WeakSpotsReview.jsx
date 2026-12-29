@@ -130,7 +130,7 @@ export default function WeakSpotsReview({ onBack }) {
       <div style={{ minHeight: '100vh', background: T.surface, color: T.text, fontFamily: T.font, fontSize: T.fontSize }}>
         <div style={{ background: '#1a1a2e', padding: '20px 20px 20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 4 }}>
-            <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.text, fontSize: 22, cursor: 'pointer' }}>←</button>
+            <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.text, fontSize: 22, cursor: 'pointer' }}>←</button>
             <div style={{ fontWeight: 700, fontSize: T.fontSizeXl }}>Weak Spots Review</div>
           </div>
           <div style={{ color: T.dim, fontSize: T.fontSize - 1, paddingLeft: 34 }}>

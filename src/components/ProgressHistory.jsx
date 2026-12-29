@@ -184,7 +184,7 @@ export default function ProgressHistory({ onBack }) {
       {/* Header */}
       <div style={{ background: '#1a1a2e', padding: '20px 20px 0' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-          <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.text, fontSize: 22, cursor: 'pointer' }}>←</button>
+          <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.text, fontSize: 22, cursor: 'pointer' }}>←</button>
           <div style={{ fontWeight: 700, fontSize: T.fontSizeXl }}>Progress History</div>
         </div>
 
@@ -275,7 +275,7 @@ export default function ProgressHistory({ onBack }) {
                 { color: '#007A4D', label: '≥80% (Pass)' },
                 { color: '#FFB612', label: '60–79%' },
                 { color: '#DE3831', label: '<60%' },
-                { color: T.border,  label: 'No activity', opacity: 0.35 },
+                { color: T.dim,  label: 'No activity', opacity: 0.35 },
               ].map(l => (
                 <div key={l.label} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <div style={{ width: 14, height: 14, borderRadius: 3, background: l.color, opacity: l.opacity || 1 }} />

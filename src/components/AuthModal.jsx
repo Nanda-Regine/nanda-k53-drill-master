@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { T } from "../theme.js";
 import { apiBase } from "../utils/runtime.js";
 import { signInWithGoogle, sendMagicLink } from "../utils/nativeAuth.js";
@@ -13,8 +13,25 @@ export default function AuthModal({ onClose, claimToken, heading }) {
   const [email, setEmail] = useState("");
   const [uiState, setUiState] = useState("idle"); // "idle" | "loading" | "sent" | "error"
   const [errorMsg, setErrorMsg] = useState("");
+  // POPIA s35: under-18 learners need a parent or guardian's consent. A simple
+  // confirmation, no ID or date of birth is collected.
+  const [ageOk, setAgeOk] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  function needAge() {
+    if (ageOk) return false;
+    setErrorMsg("Please tick the box to confirm your age, or that a parent or guardian agrees.");
+    setUiState("error");
+    return true;
+  }
 
   async function handleGoogle() {
+    if (needAge()) return;
     setUiState("loading");
     try {
       await signInWithGoogle();
@@ -33,6 +50,7 @@ export default function AuthModal({ onClose, claimToken, heading }) {
       setUiState("error");
       return;
     }
+    if (needAge()) return;
     setUiState("loading");
 
     if (isClaiming) {
@@ -81,7 +99,7 @@ export default function AuthModal({ onClose, claimToken, heading }) {
       }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div style={{
+      <div role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" style={{
         background: T.surface,
         border: `2px solid ${T.gold}`,
         borderRadius: 8,
@@ -105,7 +123,7 @@ export default function AuthModal({ onClose, claimToken, heading }) {
 
         {uiState !== "sent" ? (
           <>
-            <h2 style={{
+            <h2 id="auth-modal-title" style={{
               color: T.white, fontSize: 20, fontWeight: 700,
               marginBottom: 10, lineHeight: 1.3,
             }}>
@@ -117,6 +135,20 @@ export default function AuthModal({ onClose, claimToken, heading }) {
                 : "Enter your email. We'll send you a one-click sign-in link — no password needed."
               }
             </p>
+
+            <label style={{ display: "flex", alignItems: "flex-start", gap: 10, textAlign: "left", color: T.text, fontSize: 12, lineHeight: 1.55, marginBottom: 16, cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={ageOk}
+                onChange={(e) => { setAgeOk(e.target.checked); if (uiState === "error") setUiState("idle"); }}
+                style={{ width: 20, height: 20, marginTop: 1, flexShrink: 0, accentColor: T.gold }}
+              />
+              <span>
+                I am 18 or older, or I am under 18 and my parent or guardian agrees. I accept the{" "}
+                <a href="/terms.html" style={{ color: T.gold }}>Terms</a> and{" "}
+                <a href="/privacy.html" style={{ color: T.gold }}>Privacy Policy</a>.
+              </span>
+            </label>
 
             {!isClaiming && (
               <>
@@ -152,8 +184,15 @@ export default function AuthModal({ onClose, claimToken, heading }) {
               </>
             )}
 
+            <label htmlFor="auth-email" style={{ display: "block", textAlign: "left", color: T.text, fontSize: 12, marginBottom: 6 }}>
+              Email address
+            </label>
             <input
+              id="auth-email"
               type="email"
+              autoComplete="email"
+              aria-invalid={uiState === "error" ? true : undefined}
+              aria-describedby={uiState === "error" ? "auth-error" : undefined}
               value={email}
               onChange={(e) => { setEmail(e.target.value); setUiState("idle"); }}
               onKeyDown={handleKey}
@@ -164,12 +203,12 @@ export default function AuthModal({ onClose, claimToken, heading }) {
                 background: T.surfaceAlt, border: `1px solid ${uiState === "error" ? T.red : T.border}`,
                 borderRadius: 4, padding: "12px 14px",
                 fontSize: 15, color: T.text, fontFamily: T.font,
-                marginBottom: 8, outline: "none",
+                marginBottom: 8,
               }}
             />
 
             {uiState === "error" && (
-              <p style={{ color: T.red, fontSize: 12, marginBottom: 10, textAlign: "left" }}>
+              <p id="auth-error" role="alert" style={{ color: T.red, fontSize: 12, marginBottom: 10, textAlign: "left" }}>
                 {errorMsg}
               </p>
             )}

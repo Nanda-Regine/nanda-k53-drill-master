@@ -526,7 +526,7 @@ export default function RoadRulesGauntlet({ onBack, onPass }) {
     return (
       <div style={{ minHeight: '100vh', background: T.surface, color: T.text, fontFamily: T.font, paddingBottom: 80 }}>
         <div style={{ background: '#1a1a2e', padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <button onClick={onBack} style={{ background: 'none', border: 'none', color: '#fff', fontSize: 22, cursor: 'pointer' }}>←</button>
+          <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: '#fff', fontSize: 22, cursor: 'pointer' }}>←</button>
           <div>
             <div style={{ color: '#fff', fontWeight: 700, fontSize: 18 }}>Road Rules Gauntlet</div>
             <div style={{ color: '#FFB612', fontSize: 13 }}>{totalPassed}/{ROUNDS.length} rounds mastered</div>

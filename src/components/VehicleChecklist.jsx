@@ -149,7 +149,7 @@ export default function VehicleChecklist({ onBack }) {
       {/* Header */}
       <div style={{ background: '#1a1a2e', padding: '20px 20px 16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-          <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.text, fontSize: 22, cursor: 'pointer' }}>←</button>
+          <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.text, fontSize: 22, cursor: 'pointer' }}>←</button>
           <div>
             <div style={{ fontWeight: 700, fontSize: T.fontSizeXl }}>Vehicle Inspection Checklist</div>
             <div style={{ color: T.dim, fontSize: T.fontSize - 1, marginTop: 1 }}>K53 test-day pre-drive check</div>

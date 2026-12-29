@@ -141,7 +141,7 @@ export default function DailyDiagnostic({ onBack }) {
     <div style={{ minHeight: '100dvh', background: T.bg, color: T.text, fontFamily: T.font }}>
       {/* Header */}
       <div style={{ background: T.surface, borderBottom: `1px solid ${T.border}`, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, position: 'sticky', top: 0, zIndex: 10 }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
+        <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
         <div style={{ flex: 1 }}>
           <div style={{ fontWeight: 800, fontSize: T.fontSizeLg }}>📊 Daily Diagnostic</div>
           <div style={{ color: T.dim, fontSize: T.fontSize - 2 }}>

@@ -185,7 +185,7 @@ export default function ConfusablesBattle({ onBack, onPass }) {
         padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12,
         position: 'sticky', top: 0, zIndex: 10,
       }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
+        <button onClick={onBack} aria-label="Back" style={{ background: 'none', border: 'none', color: T.dim, cursor: 'pointer', fontSize: 22 }}>←</button>
         <span style={{ fontWeight: 800, fontSize: T.fontSizeLg }}>🥊 Confusables Battle</span>
         {screen === 'play' && (
           <span style={{ marginLeft: 'auto', color: T.gold, fontWeight: 700 }}>
