@@ -30,3 +30,22 @@ if (store === 'appgallery') {
 console.log(`[eas-store-build] building the ${store} bundle`);
 run('npx vite build --mode capacitor');
 run('npx cap sync android');
+
+// Capacitor 8 compiles with Java 21; EAS images ship Java 17 (Dec 2026). Fetch Temurin 21
+// on the build server and point Gradle at it (Gradle starts on 17, builds on 21).
+// Linux cloud builder only: never touches the laptop.
+if (process.platform === 'linux') {
+  const os = require('os');
+  const path = require('path');
+  const dir = path.join(os.homedir(), 'jdk21');
+  if (!fs.existsSync(path.join(dir, 'bin', 'java'))) {
+    fs.mkdirSync(dir, { recursive: true });
+    run(`curl -fsSL "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse" | tar -xz -C "${dir}" --strip-components=1`);
+  }
+  run(`"${path.join(dir, 'bin', 'java')}" -version`);
+  const props = path.join('android', 'gradle.properties');
+  const lines = fs.readFileSync(props, 'utf8').split(/\r?\n/).filter((l) => !l.startsWith('org.gradle.java.home='));
+  lines.push(`org.gradle.java.home=${dir}`);
+  fs.writeFileSync(props, lines.join('\n') + '\n');
+  console.log('[eas-store-build] Gradle will build with', dir);
+}
