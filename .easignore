@@ -1,0 +1,23 @@
+# What NOT to upload to Expo's build servers (EAS reads this instead of .gitignore).
+# Keep everything the cloud build needs: src, public, index.html, vite.config.js,
+# scripts, package*.json, android, capacitor.config.json, app.json, eas.json.
+node_modules
+dist
+.env
+.env.*
+*.local
+.dev.vars
+.wrangler
+.claude
+memory/
+android/build
+android/app/build
+android/.gradle
+archive
+docs
+updated-official-DLTC-docs
+tests
+pdf_extract/
+.ui-tmp
+*.keystore
+*.jks
