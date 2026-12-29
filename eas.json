@@ -1,0 +1,24 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "play": {
+      "environment": "production",
+      "env": { "APP_STORE": "play", "VITE_APP_STORE": "play" },
+      "android": { "buildType": "app-bundle" },
+      "autoIncrement": true
+    },
+    "play-apk": {
+      "extends": "play",
+      "android": { "buildType": "apk" }
+    },
+    "appgallery": {
+      "environment": "production",
+      "env": { "APP_STORE": "appgallery", "VITE_APP_STORE": "appgallery" },
+      "android": { "buildType": "apk" },
+      "autoIncrement": true
+    }
+  }
+}

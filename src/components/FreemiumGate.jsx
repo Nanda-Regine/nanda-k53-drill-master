@@ -1,5 +1,6 @@
 import { T } from "../theme.js";
 import { openCheckout, isNative } from "../utils/runtime.js";
+import { hasPlayBilling } from "../utils/playBilling.js";
 
 // ── FreemiumGate modal ────────────────────────────────────────────────────────
 // Props:
@@ -23,8 +24,16 @@ export default function FreemiumGate({ onClose, onUpgrade }) {
           <p style={{ color: T.dim, fontSize: 14, lineHeight: 1.7, marginBottom: 24 }}>
             Your free questions reset at midnight. Come back tomorrow to keep your streak going. 🔥
           </p>
-          <button onClick={onClose} style={{ width: "100%", padding: "15px 20px", background: T.gold, color: "#060D07", border: "none", borderRadius: 4, fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: T.font }}>
-            Got it →
+          {hasPlayBilling() && (
+            <button
+              onClick={() => window.dispatchEvent(new Event("k53:open-paywall"))}
+              style={{ width: "100%", minHeight: 48, padding: "15px 20px", background: T.gold, color: "#060D07", border: "none", borderRadius: 4, fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: T.font, marginBottom: 10 }}
+            >
+              Unlock unlimited →
+            </button>
+          )}
+          <button onClick={onClose} style={{ width: "100%", minHeight: 48, padding: "15px 20px", background: hasPlayBilling() ? "transparent" : T.gold, color: hasPlayBilling() ? T.dim : "#060D07", border: hasPlayBilling() ? `1px solid ${T.border}` : "none", borderRadius: 4, fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: T.font }}>
+            {hasPlayBilling() ? "Come back tomorrow" : "Got it →"}
           </button>
         </div>
       </div>

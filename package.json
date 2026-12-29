@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "build:app": "vite build --mode capacitor",
     "cap:sync": "npm run build:app && cap sync",
-    "cap:android": "npm run cap:sync && cap open android"
+    "cap:android": "npm run cap:sync && cap open android",
+    "eas-build-post-install": "node scripts/eas-store-build.cjs"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.0",
@@ -24,6 +25,7 @@
     "@capacitor/push-notifications": "^8.1.1",
     "@capacitor/splash-screen": "^8.0.1",
     "@capacitor/status-bar": "^8.0.2",
+    "@capgo/native-purchases": "8.11.2",
     "@supabase/supabase-js": "^2.98.0",
     "framer-motion": "^12.35.2",
     "react": "^18.3.1",

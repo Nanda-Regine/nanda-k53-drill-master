@@ -7,6 +7,9 @@ import { useLang } from '../LangContext.jsx';
 import { isSoundEnabled, setSoundEnabled, sfx } from '../utils/sounds.js';
 import { isPremium, isInFreeTrial, daysLeftInTrial, getRemainingToday, DAILY_LIMIT } from '../freemium.js';
 import { isNative } from '../utils/runtime.js';
+import { hasPlayBilling, syncPlayPurchases } from '../utils/playBilling.js';
+
+const PLAY_PACKAGE = 'za.co.k53drillmaster';
 import { supabase } from '../supabase.js';
 
 // ── Legal documents ────────────────────────────────────────────────────────────
@@ -137,6 +140,41 @@ export default function Settings({ onBack, onFontSizeChange }) {
     } catch {
       setCancelState('error');
       setCancelMsg('Could not reach the billing service. Please try again shortly.');
+    }
+  };
+
+  // ── Google Play (Android app) ─────────────────────────────────────────────────
+  const [restoreState, setRestoreState] = useState('idle');
+  const [restoreMsg, setRestoreMsg] = useState('');
+  const handleRestore = async () => {
+    setRestoreState('working');
+    setRestoreMsg('');
+    try {
+      const { data: { session } } = supabase ? await supabase.auth.getSession() : { data: {} };
+      if (!session) {
+        setRestoreMsg('Please sign in first (Menu → Sign in), then tap Restore purchases.');
+        return;
+      }
+      const n = await syncPlayPurchases({ all: true });
+      if (n > 0) {
+        window.dispatchEvent(new Event('k53:recheck-plan'));
+        setRestoreMsg('Restored. Your plan is back on this phone.');
+      } else {
+        setRestoreMsg('We found no Google Play purchase for this account. If you paid on the website, sign in with the same email.');
+      }
+    } catch {
+      setRestoreMsg('Could not reach Google Play. Please try again shortly.');
+    } finally {
+      setRestoreState('idle');
+    }
+  };
+  const openPlaySubscriptions = async () => {
+    const url = `https://play.google.com/store/account/subscriptions?package=${PLAY_PACKAGE}`;
+    try {
+      const { Browser } = await import('@capacitor/browser');
+      await Browser.open({ url });
+    } catch {
+      window.open(url, '_blank', 'noopener');
     }
   };
 
@@ -347,6 +385,27 @@ export default function Settings({ onBack, onFontSizeChange }) {
                 <div>• All 11 game modes share the same daily pool.</div>
                 {!isNative() && <div style={{ marginTop: 6, color: T.gold }}>Upgrade for unlimited — from R29/month.</div>}
               </div>
+              {hasPlayBilling() && (
+                <button onClick={() => window.dispatchEvent(new Event('k53:open-paywall'))}
+                  style={{ marginTop: 12, width: '100%', minHeight: 48, borderRadius: 10, border: 'none', background: T.gold, color: '#060D07', fontWeight: 800, fontSize: T.fontSize, cursor: 'pointer' }}>
+                  See Premium plans
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Play build: purchases are billed and cancelled through Google Play. */}
+          {hasPlayBilling() && (
+            <div style={{ marginTop: 14, paddingTop: 14, borderTop: `1px solid ${T.border}`, display: 'grid', gap: 8 }}>
+              <button onClick={handleRestore} disabled={restoreState === 'working'}
+                style={{ minHeight: 44, borderRadius: 10, border: `1px solid ${T.border}`, background: T.surface, color: T.text, fontWeight: 600, fontSize: T.fontSize, cursor: 'pointer' }}>
+                {restoreState === 'working' ? 'Checking Google Play…' : 'Restore purchases'}
+              </button>
+              <button onClick={openPlaySubscriptions}
+                style={{ minHeight: 44, borderRadius: 10, border: `1px solid ${T.border}`, background: T.surface, color: T.text, fontWeight: 600, fontSize: T.fontSize, cursor: 'pointer' }}>
+                Manage or cancel in Google Play
+              </button>
+              {restoreMsg && <div role="status" style={{ fontSize: T.fontSize - 1, color: T.dim, lineHeight: 1.6 }}>{restoreMsg}</div>}
             </div>
           )}
         </div>

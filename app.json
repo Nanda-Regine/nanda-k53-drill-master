@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "K53 Drill Master",
+    "slug": "k53-drill-master",
+    "owner": "mirembe-muse",
+    "android": {
+      "package": "za.co.k53drillmaster"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "bdaabfd5-ea53-4712-8930-7d48f81630a3"
+      }
+    }
+  }
+}

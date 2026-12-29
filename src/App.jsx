@@ -59,6 +59,8 @@ import { getWeakNerves, getTotals } from './utils/masteryStore.js';
 import { sfx } from './utils/sounds.js';
 import { supabase } from './supabase.js';
 import { apiBase, openCheckout, isNative } from './utils/runtime.js';
+import { hasPlayBilling, syncPlayPurchases } from './utils/playBilling.js';
+import StorePaywall from './components/StorePaywall.jsx';
 import {
   getTier, getRemainingToday, hasPDPAccess, TIER_LABELS, activateTier, TIERS,
   storePremiumToken, isInFreeTrial, daysLeftInTrial,
@@ -314,6 +316,11 @@ export default function App() {
 
   async function checkSubscription(u) {
     if (!supabase) return;
+    if (hasPlayBilling()) {
+      // A Play purchase the server has not confirmed yet (app closed mid-purchase, no
+      // signal): send it now, then read the plan. Never blocks sign-in.
+      try { await syncPlayPurchases(); } catch {}
+    }
     try {
       const { data } = await supabase.from('subscribers').select('plan,expires_at').eq('user_id', u.id).single();
       if (data) {
@@ -330,6 +337,21 @@ export default function App() {
     setTier(getTier());
     setRemaining(getRemainingToday());
   }, []);
+
+  // Daily-limit gates inside the drills ask for the Play paywall this way.
+  useEffect(() => {
+    // Drills and Settings render on their own (early return), so go home first or the sheet never shows.
+    const open = () => { setActiveGame(null); setNavTab('home'); setNativeLocked(''); };
+    window.addEventListener('k53:open-paywall', open);
+    return () => window.removeEventListener('k53:open-paywall', open);
+  }, []);
+
+  // Settings -> Restore purchases: re-read the plan from the server.
+  useEffect(() => {
+    const recheck = () => { if (user) checkSubscription(user); };
+    window.addEventListener('k53:recheck-plan', recheck);
+    return () => window.removeEventListener('k53:recheck-plan', recheck);
+  }, [user]);
 
   useEffect(() => {
     window.addEventListener('focus', refreshTier);
@@ -735,8 +757,19 @@ export default function App() {
       </Sheet>
 
       {/* ── Paywall sheet (web only — native store build has no in-app purchase) ── */}
-      {/* Store build: no in-app purchase, so explain the lock instead of a dead tap (no outside payment link, per Play policy) */}
-      <Sheet show={!!nativeLocked} onClose={() => setNativeLocked(null)}>
+      {/* Play build: Google Play Billing paywall (Play policy: Google Play only, no PayFast/Paystack or links to them) */}
+      <Sheet show={nativeLocked !== null && hasPlayBilling()} onClose={() => setNativeLocked(null)}>
+        <StorePaywall
+          T={T}
+          user={user}
+          lockedLabel={nativeLocked || null}
+          onClose={() => setNativeLocked(null)}
+          onSignIn={() => { setNativeLocked(null); setShowAuth(true); }}
+          onUnlocked={() => { setNativeLocked(null); if (user) checkSubscription(user); }}
+        />
+      </Sheet>
+      {/* AppGallery build: no in-app purchase yet, so explain the lock instead of a dead tap */}
+      <Sheet show={!!nativeLocked && !hasPlayBilling()} onClose={() => setNativeLocked(null)}>
         <div style={{ textAlign: 'center', padding: '8px 4px 4px' }}>
           <div style={{ fontSize: 40, marginBottom: 8 }}>🔒</div>
           <div style={{ fontWeight: 800, fontSize: 18, color: T.text, marginBottom: 8 }}>{nativeLocked} is a Premium drill</div>
